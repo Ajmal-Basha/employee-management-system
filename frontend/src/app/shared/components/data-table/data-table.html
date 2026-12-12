@@ -1,0 +1,55 @@
+@if (rows().length > 0) {
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key) {
+            <th
+              scope="col"
+              [attr.aria-sort]="column.sortable ? getAriaSort(column) : null"
+            >
+              @if (column.sortable) {
+                <button
+                  class="sort-button"
+                  type="button"
+                  (click)="sortColumn(column)"
+                >
+                  {{ column.label }}
+                  @if (sortKey() === column.key) {
+                    <i
+                      class="bi"
+                      [class.bi-arrow-up]="sortDirection() === 'asc'"
+                      [class.bi-arrow-down]="sortDirection() === 'desc'"
+                    ></i>
+                  } @else {
+                    <i class="bi bi-arrow-down-up"></i>
+                  }
+                </button>
+              } @else {
+                {{ column.label }}
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track $index) {
+          <tr
+            tabindex="0"
+            (click)="selectRow(row)"
+            (keydown.enter)="selectRow(row)"
+          >
+            @for (column of columns(); track column.key) {
+              <td>{{ getCellValue(row, column) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <app-empty-state
+    [title]="emptyTitle()"
+    [message]="emptyMessage()"
+  />
+}

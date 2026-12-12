@@ -1,0 +1,9 @@
+<div class="alert-message" [class]="alertClass()" role="alert">
+  <i class="bi" [class]="iconClass()" aria-hidden="true"></i>
+  <span>{{ message() }}</span>
+  @if (dismissible()) {
+    <button type="button" aria-label="Dismiss alert" (click)="dismiss()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  }
+</div>

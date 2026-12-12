@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.table-responsive {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.table {
+  min-width: 640px;
+}
+
+.table thead {
+  background: #f8fafc;
+}
+
+.table th {
+  padding: 0.85rem 1rem;
+  border-bottom-color: #e5e7eb;
+  color: #475569;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.sort-button:hover {
+  color: var(--ems-primary);
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+}
+
+.table tbody tr {
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus {
+  background: #f8fafc;
+  outline: none;
+}

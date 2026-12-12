@@ -1,0 +1,37 @@
+.login-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #eaf2ff, #f8fafc);
+}
+
+.login-card {
+  width: min(100%, 460px);
+  padding: 2.5rem;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  text-align: center;
+}
+
+.login-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  place-items: center;
+  border-radius: 16px;
+  background: #dbeafe;
+  color: var(--ems-primary);
+  font-size: 2rem;
+}
+
+.login-card h1 {
+  font-size: 1.65rem;
+}
+
+.login-card p {
+  margin: 1rem 0 1.5rem;
+  color: var(--ems-muted);
+}

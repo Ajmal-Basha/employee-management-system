@@ -1,0 +1,36 @@
+:root {
+  --ems-primary: #2563eb;
+  --ems-primary-dark: #1d4ed8;
+  --ems-sidebar: #122033;
+  --ems-background: #f4f7fb;
+  --ems-text: #1f2937;
+  --ems-muted: #667085;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ems-background);
+  color: var(--ems-text);
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+.page-container {
+  max-width: 1440px;
+  margin-inline: auto;
+}

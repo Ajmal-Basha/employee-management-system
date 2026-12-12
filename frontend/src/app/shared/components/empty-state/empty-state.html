@@ -1,0 +1,14 @@
+<section class="empty-state">
+  <span class="empty-state-icon">
+    <i class="bi" [class]="icon()"></i>
+  </span>
+  <h2>{{ title() }}</h2>
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+  @if (actionLabel()) {
+    <button class="btn btn-primary" type="button" (click)="handleAction()">
+      {{ actionLabel() }}
+    </button>
+  }
+</section>

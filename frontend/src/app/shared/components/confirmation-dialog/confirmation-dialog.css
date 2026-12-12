@@ -1,0 +1,43 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.58);
+}
+
+.confirmation-dialog {
+  width: min(100%, 460px);
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.24);
+}
+
+.confirmation-dialog h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.confirmation-dialog p {
+  margin: 0.85rem 0 1.4rem;
+  color: var(--ems-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .btn {
+    width: 100%;
+  }
+}

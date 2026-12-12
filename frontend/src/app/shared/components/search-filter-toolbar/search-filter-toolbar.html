@@ -1,0 +1,34 @@
+<div class="toolbar">
+  <label class="search-control">
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <span class="visually-hidden">Search</span>
+    <input
+      type="search"
+      [value]="searchValue()"
+      [placeholder]="searchPlaceholder()"
+      (input)="handleSearch($event)"
+    />
+  </label>
+
+  @if (filterOptions().length > 0) {
+    <label class="filter-control">
+      <span class="visually-hidden">Filter</span>
+      <select
+        [value]="filterValue()"
+        (change)="handleFilter($event)"
+      >
+        <option value="">{{ filterPlaceholder() }}</option>
+        @for (option of filterOptions(); track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  }
+
+  @if (searchValue() || filterValue()) {
+    <button class="btn btn-outline-secondary" type="button" (click)="clear()">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+      {{ clearLabel() }}
+    </button>
+  }
+</div>

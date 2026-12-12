@@ -1,0 +1,15 @@
+<header class="page-header">
+  <div>
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </div>
+
+  @if (actionLabel()) {
+    <button class="btn btn-primary" type="button" (click)="handleAction()">
+      <i class="bi" [class]="actionIcon()"></i>
+      <span>{{ actionLabel() }}</span>
+    </button>
+  }
+</header>
