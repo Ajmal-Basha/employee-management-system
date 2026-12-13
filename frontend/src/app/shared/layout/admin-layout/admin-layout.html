@@ -41,9 +41,9 @@
       </a>
     </nav>
 
-    <a class="logout-link" routerLink="/login">
+    <button class="logout-link" type="button" (click)="logout()">
       <i class="bi bi-box-arrow-right"></i><span>Logout</span>
-    </a>
+    </button>
   </aside>
 
   <div class="main-area">
@@ -76,6 +76,11 @@
     </header>
 
     <main class="content-area">
+      @if (logoutError()) {
+        <div class="alert alert-warning" role="alert">
+          {{ logoutError() }}
+        </div>
+      }
       <router-outlet />
     </main>
   </div>

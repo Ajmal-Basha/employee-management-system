@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
+import { roleGuard } from './core/guards/role-guard';
 
 export const routes: Routes = [
   {
@@ -10,6 +12,7 @@ export const routes: Routes = [
   },
   {
     path: '',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./shared/layout/admin-layout/admin-layout').then(
         (module) => module.AdminLayout,
@@ -29,6 +32,8 @@ export const routes: Routes = [
       },
       {
         path: 'employees',
+        canActivate: [roleGuard],
+        data: { roles: ['admin', 'hr'] },
         loadComponent: () =>
           import(
             './features/employees/employees-page/employees-page'
@@ -36,6 +41,8 @@ export const routes: Routes = [
       },
       {
         path: 'departments',
+        canActivate: [roleGuard],
+        data: { roles: ['admin', 'hr'] },
         loadComponent: () =>
           import(
             './features/departments/departments-page/departments-page'
@@ -43,6 +50,8 @@ export const routes: Routes = [
       },
       {
         path: 'attendance',
+        canActivate: [roleGuard],
+        data: { roles: ['admin', 'hr'] },
         loadComponent: () =>
           import(
             './features/attendance/attendance-page/attendance-page'
@@ -57,6 +66,8 @@ export const routes: Routes = [
       },
       {
         path: 'reports',
+        canActivate: [roleGuard],
+        data: { roles: ['admin', 'hr'] },
         loadComponent: () =>
           import('./features/reports/reports-page/reports-page').then(
             (module) => module.ReportsPage,
@@ -71,6 +82,8 @@ export const routes: Routes = [
       },
       {
         path: 'settings',
+        canActivate: [roleGuard],
+        data: { roles: ['admin'] },
         loadComponent: () =>
           import('./features/settings/settings-page/settings-page').then(
             (module) => module.SettingsPage,

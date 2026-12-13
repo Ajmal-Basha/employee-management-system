@@ -1,7 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import EmailStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import URL
 
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -25,6 +27,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
 
+    seed_admin_email: EmailStr | None = None
+    seed_admin_password: str | None = None
+    seed_admin_full_name: str = "System Administrator"
+
     cors_origins: str = "http://localhost:4200"
 
     model_config = SettingsConfigDict(
@@ -43,6 +49,19 @@ class Settings(BaseSettings):
             for origin in self.cors_origins.split(",")
             if origin.strip()
         ]
+
+    @property
+    def database_url(self) -> URL:
+        """Build the SQLAlchemy MySQL connection URL."""
+
+        return URL.create(
+            "mysql+pymysql",
+            username=self.db_user,
+            password=self.db_password,
+            host=self.db_host,
+            port=self.db_port,
+            database=self.db_name,
+        )
 
 
 @lru_cache

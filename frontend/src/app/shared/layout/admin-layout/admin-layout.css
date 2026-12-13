@@ -55,6 +55,14 @@
   transition: background 150ms ease, color 150ms ease;
 }
 
+.logout-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
 .sidebar-nav a:hover,
 .sidebar-nav a.active,
 .logout-link:hover {

@@ -2,7 +2,63 @@
   <div class="login-card">
     <span class="login-icon"><i class="bi bi-buildings"></i></span>
     <h1>Employee Management System</h1>
-    <p>Authentication will be implemented in Phase 4.</p>
-    <a class="btn btn-primary" routerLink="/dashboard">Continue to layout preview</a>
+    <p>Sign in to continue to your workspace.</p>
+
+    @if (errorMessage()) {
+      <div class="alert alert-danger" role="alert">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <label class="form-label" for="email">Email address</label>
+      <input
+        id="email"
+        class="form-control"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="admin@example.com"
+      />
+      <app-form-field-error
+        [control]="loginForm.controls.email"
+        fieldName="Email"
+        [customMessages]="{
+          required: 'Email is required.',
+          email: 'Enter a valid email address.'
+        }"
+      />
+
+      <label class="form-label" for="password">Password</label>
+      <input
+        id="password"
+        class="form-control"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        placeholder="Enter your password"
+      />
+      <app-form-field-error
+        [control]="loginForm.controls.password"
+        fieldName="Password"
+        [customMessages]="{
+          required: 'Password is required.',
+          minlength: 'Password must contain at least 8 characters.'
+        }"
+      />
+
+      <button
+        class="btn btn-primary w-100"
+        type="submit"
+        [disabled]="loginForm.invalid || loading()"
+      >
+        @if (loading()) {
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          Signing in...
+        } @else {
+          Sign in
+        }
+      </button>
+    </form>
   </div>
 </section>

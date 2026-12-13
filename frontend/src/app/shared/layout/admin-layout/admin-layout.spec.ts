@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { provideRouter } from '@angular/router';
+import { Auth } from '../../../core/services/auth';
 import { AdminLayout } from './admin-layout';
 
 describe('AdminLayout', () => {
@@ -9,7 +11,15 @@ describe('AdminLayout', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AdminLayout],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: Auth,
+          useValue: {
+            logoutFromServer: () => of(void 0),
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AdminLayout);

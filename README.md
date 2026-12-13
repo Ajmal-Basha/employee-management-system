@@ -138,3 +138,78 @@ npm test -- --watch=false
 ```
 
 The build should complete without warnings and all Angular tests should pass.
+
+## Phase 4: Authentication setup
+
+Phase 4 requires a MySQL database for live authentication.
+
+### Create the MySQL database
+
+Run these statements in MySQL Workbench or the MySQL command-line client:
+
+```sql
+CREATE DATABASE employee_management
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER 'ems_user'@'localhost'
+  IDENTIFIED BY 'change-me';
+
+GRANT ALL PRIVILEGES ON employee_management.*
+  TO 'ems_user'@'localhost';
+
+FLUSH PRIVILEGES;
+```
+
+Replace `change-me` with a strong local password.
+
+### Configure backend environment variables
+
+Copy the example environment file:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+```
+
+Update `DB_PASSWORD`, `JWT_SECRET_KEY`, and seed credentials in `backend\.env`.
+Use a long random value for `JWT_SECRET_KEY`.
+
+### Apply the users migration
+
+Run from `backend\`:
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+```
+
+### Seed the initial administrator
+
+Run from `backend\`:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.seed
+```
+
+The seed command is idempotent. It creates the initial administrator only when
+the configured email does not already exist.
+
+### Verify authentication
+
+Run backend tests from the project root:
+
+```powershell
+backend\.venv\Scripts\python.exe -m pytest backend\tests -q
+```
+
+Start the backend:
+
+```powershell
+backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload
+```
+
+Open `http://127.0.0.1:8000/docs` and test:
+
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `POST /api/auth/logout`
