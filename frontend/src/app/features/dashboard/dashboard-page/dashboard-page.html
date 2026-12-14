@@ -1,86 +1,96 @@
-<section class="page-container phase3-preview">
+<section class="page-container dashboard-page">
   <app-page-header
-    title="UI Architecture Preview"
-    subtitle="A working preview of reusable Phase 3 components."
-    actionLabel="Open confirmation"
-    actionIcon="bi-shield-check"
-    (action)="openConfirmation()"
+    title="Dashboard"
+    subtitle="Live employee, attendance, and department overview."
   />
 
-  @if (alertVisible()) {
+  @if (summaryLoading()) {
+    <app-loading-indicator label="Loading dashboard summary..." />
+  } @else if (summaryError()) {
     <app-alert-message
-      type="info"
-      [message]="alertMessage()"
+      type="error"
+      [message]="summaryError()"
       [dismissible]="true"
-      (dismissed)="dismissAlert()"
+      (dismissed)="dismissSummaryError()"
     />
+    <button class="btn btn-outline-primary" type="button" (click)="loadSummary()">
+      Retry
+    </button>
+  } @else if (summary(); as summary) {
+    <section class="summary-grid" aria-label="Dashboard summary">
+      <app-summary-card
+        title="Total employees"
+        [value]="summary.total_employees"
+        icon="bi-person-badge"
+        tone="primary"
+      />
+      <app-summary-card
+        title="Active employees"
+        [value]="summary.active_employees"
+        icon="bi-person-check"
+        tone="success"
+      />
+      <app-summary-card
+        title="Inactive employees"
+        [value]="summary.inactive_employees"
+        icon="bi-person-x"
+        tone="danger"
+      />
+      <app-summary-card
+        title="Departments"
+        [value]="summary.total_departments"
+        icon="bi-diagram-3"
+        tone="primary"
+      />
+      <app-summary-card
+        title="Present today"
+        [value]="summary.present_today"
+        icon="bi-calendar-check"
+        tone="success"
+      />
+      <app-summary-card
+        title="Absent today"
+        [value]="summary.absent_today"
+        icon="bi-calendar-x"
+        tone="danger"
+      />
+      <app-summary-card
+        title="Pending leaves"
+        [value]="summary.pending_leave_requests"
+        icon="bi-calendar2-minus"
+        tone="warning"
+      />
+    </section>
   }
 
-  <section class="preview-card status-preview">
-    <div>
-      <h2>Status badge preview</h2>
-      <p>Reusable status styles for employee and leave records.</p>
-    </div>
-    <div class="status-list">
-      <app-status-badge status="Active" />
-      <app-status-badge status="Pending" />
-      <app-status-badge status="Rejected" />
-    </div>
-  </section>
-
-  <section class="preview-card">
-    <div class="preview-heading">
-      <div>
-        <h2>Search, filter, sort, and paginate</h2>
-        <p>Shared components working together with Angular signals.</p>
-      </div>
-      <button class="btn btn-outline-primary" type="button" (click)="toggleLoading()">
-        <i class="bi bi-arrow-repeat"></i>
-        Toggle loading
-      </button>
-    </div>
-
-    <app-search-filter-toolbar
-      [searchValue]="searchQuery()"
-      [filterValue]="filterValue()"
-      [filterOptions]="filterOptions"
-      searchPlaceholder="Search employees..."
-      filterPlaceholder="All statuses"
-      (searchChanged)="handleSearch($event)"
-      (filterChanged)="handleFilter($event)"
-      (cleared)="clearFilters()"
+  @if (chartLoading()) {
+    <app-loading-indicator label="Loading dashboard charts..." />
+  } @else if (chartError()) {
+    <app-alert-message
+      type="error"
+      [message]="chartError()"
+      [dismissible]="true"
+      (dismissed)="dismissChartError()"
     />
-
-    @if (loading()) {
-      <app-loading-indicator label="Loading employee preview..." />
-    } @else {
-      <app-data-table
-        [columns]="columns"
-        [rows]="pageRows()"
-        [sortKey]="sortKey()"
-        [sortDirection]="sortDirection()"
-        emptyTitle="No matching employees"
-        emptyMessage="Change the search or filter to see employee records."
-        (rowSelected)="handleRowSelection($event)"
-        (sortChanged)="handleSort($event)"
+    <button class="btn btn-outline-primary" type="button" (click)="loadChartData()">
+      Retry charts
+    </button>
+  } @else {
+    <section class="chart-grid" aria-label="Dashboard charts">
+      <app-bar-chart
+        title="Attendance statistics"
+        [items]="attendanceChartItems()"
+        orientation="vertical"
+        emptyTitle="No attendance statistics"
+        emptyMessage="Attendance chart data will appear when records are available."
       />
-
-      <app-pagination
-        [currentPage]="currentPage()"
-        [pageSize]="pageSize"
-        [totalItems]="totalItems()"
-        (pageChange)="handlePageChange($event)"
+      <app-bar-chart
+        title="Department distribution"
+        [items]="departmentChartItems()"
+        orientation="horizontal"
+        emptyTitle="No department statistics"
+        emptyMessage="Department chart data will appear when records are available."
       />
-    }
-  </section>
-
-  <app-confirmation-dialog
-    [open]="confirmationOpen()"
-    title="Confirm preview action"
-    message="Continue with this reusable confirmation action?"
-    confirmLabel="Continue"
-    [destructive]="false"
-    (confirmed)="confirmAction()"
-    (cancelled)="cancelAction()"
-  />
+    </section>
+  }
 </section>

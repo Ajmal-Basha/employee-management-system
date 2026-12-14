@@ -25,3 +25,6 @@ def test_alembic_offline_sql_creates_users_table() -> None:
     assert result.returncode == 0, result.stderr
     assert "CREATE TABLE users" in result.stdout
     assert "ix_users_email" in result.stdout
+    assert "CREATE TABLE departments" in result.stdout
+    assert "CREATE TABLE employees" in result.stdout
+    assert "head_employee_id" in result.stdout

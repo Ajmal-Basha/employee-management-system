@@ -45,5 +45,35 @@ def test_dashboard_summary_returns_zero_counts_for_management_role() -> None:
     }
 
 
+def test_dashboard_attendance_returns_an_empty_list() -> None:
+    app.dependency_overrides[get_current_user] = lambda: User(
+        email="hr@example.com",
+        password_hash="hashed-password",
+        full_name="HR User",
+        role=UserRole.hr,
+        is_active=True,
+    )
+
+    response = client.get("/api/dashboard/attendance")
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_department_statistics_returns_an_empty_list() -> None:
+    app.dependency_overrides[get_current_user] = lambda: User(
+        email="admin@example.com",
+        password_hash="hashed-password",
+        full_name="Admin User",
+        role=UserRole.admin,
+        is_active=True,
+    )
+
+    response = client.get("/api/dashboard/department-statistics")
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
 def teardown_function() -> None:
     app.dependency_overrides.pop(get_current_user, None)

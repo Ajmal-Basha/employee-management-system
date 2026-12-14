@@ -1,0 +1,9 @@
+<article class="summary-card" [class]="'tone-' + tone()">
+  <span class="summary-icon" aria-hidden="true">
+    <i class="bi" [class]="icon()"></i>
+  </span>
+  <div>
+    <span class="summary-label">{{ title() }}</span>
+    <strong>{{ value() }}</strong>
+  </div>
+</article>

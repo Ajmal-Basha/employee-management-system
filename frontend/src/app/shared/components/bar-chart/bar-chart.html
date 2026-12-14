@@ -1,0 +1,44 @@
+<section class="chart-card" [class.horizontal]="orientation() === 'horizontal'">
+  <h2>{{ title() }}</h2>
+
+  @if (items().length > 0) {
+    <div class="chart-content">
+      @for (item of items(); track item.label) {
+        <div class="chart-item">
+          <span class="chart-label">{{ item.label }}</span>
+          <div class="bar-group">
+            @for (series of item.values; track series.label) {
+              <div
+                class="chart-bar"
+                [style.--bar-color]="series.color"
+                [style.height.%]="orientation() === 'vertical'
+                  ? getPercentage(series.value)
+                  : null"
+                [style.width.%]="orientation() === 'horizontal'
+                  ? getPercentage(series.value)
+                  : null"
+                [attr.aria-label]="series.label + ': ' + series.value"
+              >
+                <span>{{ series.value }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="chart-legend">
+      @for (series of items()[0].values; track series.label) {
+        <span>
+          <i [style.background]="series.color"></i>
+          {{ series.label }}
+        </span>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      [title]="emptyTitle()"
+      [message]="emptyMessage()"
+    />
+  }
+</section>

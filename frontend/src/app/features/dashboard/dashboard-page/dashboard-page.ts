@@ -1,161 +1,122 @@
-import { Component, computed, signal } from '@angular/core';
-import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
-import { ConfirmationDialog } from '../../../shared/components/confirmation-dialog/confirmation-dialog';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import {
-  DataTable,
-  SortChange,
-  SortDirection,
-  TableColumn,
-  TableRow,
-} from '../../../shared/components/data-table/data-table';
+  AttendanceStatistic,
+  DashboardSummary,
+  DepartmentStatistic,
+} from '../../../core/models/dashboard';
+import { Dashboard } from '../../../core/services/dashboard';
+import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
+import {
+  BarChart,
+  ChartItem,
+} from '../../../shared/components/bar-chart/bar-chart';
 import { LoadingIndicator } from '../../../shared/components/loading-indicator/loading-indicator';
 import { PageHeader } from '../../../shared/components/page-header/page-header';
-import { Pagination } from '../../../shared/components/pagination/pagination';
-import {
-  FilterOption,
-  SearchFilterToolbar,
-} from '../../../shared/components/search-filter-toolbar/search-filter-toolbar';
-import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
+import { SummaryCard } from '../../../shared/components/summary-card/summary-card';
 
 @Component({
   imports: [
     AlertMessage,
-    ConfirmationDialog,
-    DataTable,
+    BarChart,
     LoadingIndicator,
     PageHeader,
-    Pagination,
-    SearchFilterToolbar,
-    StatusBadge,
+    SummaryCard,
   ],
   selector: 'app-dashboard-page',
   styleUrl: './dashboard-page.css',
   templateUrl: './dashboard-page.html',
 })
-export class DashboardPage {
-  protected readonly pageSize = 5;
-  protected readonly filterOptions: readonly FilterOption[] = [
-    { value: 'active', label: 'Active' },
-    { value: 'inactive', label: 'Inactive' },
-  ];
-  protected readonly columns: readonly TableColumn[] = [
-    { key: 'name', label: 'Employee', sortable: true },
-    { key: 'department', label: 'Department', sortable: true },
-    { key: 'status', label: 'Status' },
-  ];
+export class DashboardPage implements OnInit {
+  private readonly dashboard = inject(Dashboard);
 
-  private readonly allRows: readonly TableRow[] = [
-    { name: 'Amina Khan', department: 'Engineering', status: 'Active' },
-    { name: 'David Miller', department: 'Finance', status: 'Active' },
-    { name: 'Priya Sharma', department: 'Human Resources', status: 'Inactive' },
-    { name: 'Omar Hassan', department: 'Engineering', status: 'Active' },
-    { name: 'Sophia Wilson', department: 'Marketing', status: 'Active' },
-    { name: 'Noah Brown', department: 'Operations', status: 'Inactive' },
-  ];
+  protected readonly summary = signal<DashboardSummary | null>(null);
+  protected readonly summaryLoading = signal(true);
+  protected readonly summaryError = signal('');
+  protected readonly attendance = signal<readonly AttendanceStatistic[]>([]);
+  protected readonly departments = signal<readonly DepartmentStatistic[]>([]);
+  protected readonly chartLoading = signal(true);
+  protected readonly chartError = signal('');
 
-  protected readonly searchQuery = signal('');
-  protected readonly filterValue = signal('');
-  protected readonly sortKey = signal('');
-  protected readonly sortDirection = signal<SortDirection | null>(null);
-  protected readonly currentPage = signal(1);
-  protected readonly loading = signal(false);
-  protected readonly alertVisible = signal(true);
-  protected readonly alertMessage = signal(
-    'This preview demonstrates reusable Phase 3 components.',
-  );
-  protected readonly confirmationOpen = signal(false);
+  ngOnInit(): void {
+    this.loadSummary();
+    this.loadChartData();
+  }
 
-  private readonly filteredRows = computed(() => {
-    const query = this.searchQuery().trim().toLowerCase();
-    const filter = this.filterValue().toLowerCase();
+  protected loadSummary(): void {
+    this.summaryLoading.set(true);
+    this.summaryError.set('');
 
-    const rows = this.allRows.filter((row) => {
-      const name = String(row['name'] ?? '').toLowerCase();
-      const department = String(row['department'] ?? '').toLowerCase();
-      const status = String(row['status'] ?? '').toLowerCase();
-      const matchesSearch =
-        query.length === 0 ||
-        name.includes(query) ||
-        department.includes(query);
-      const matchesFilter = filter.length === 0 || status === filter;
-
-      return matchesSearch && matchesFilter;
+    this.dashboard.getSummary().subscribe({
+      next: (summary) => {
+        this.summary.set(summary);
+        this.summaryLoading.set(false);
+      },
+      error: () => {
+        this.summary.set(null);
+        this.summaryLoading.set(false);
+        this.summaryError.set(
+          'Dashboard summary could not be loaded. Please try again.',
+        );
+      },
     });
+  }
 
-    const key = this.sortKey();
-    const direction = this.sortDirection();
+  protected loadChartData(): void {
+    this.chartLoading.set(true);
+    this.chartError.set('');
 
-    if (!key || !direction) {
-      return rows;
-    }
-
-    return [...rows].sort((left, right) => {
-      const leftValue = String(left[key] ?? '').toLowerCase();
-      const rightValue = String(right[key] ?? '').toLowerCase();
-      const comparison = leftValue.localeCompare(rightValue);
-
-      return direction === 'asc' ? comparison : -comparison;
+    forkJoin({
+      attendance: this.dashboard.getAttendance(),
+      departments: this.dashboard.getDepartmentStatistics(),
+    }).subscribe({
+      next: ({ attendance, departments }) => {
+        this.attendance.set(attendance);
+        this.departments.set(departments);
+        this.chartLoading.set(false);
+      },
+      error: () => {
+        this.attendance.set([]);
+        this.departments.set([]);
+        this.chartLoading.set(false);
+        this.chartError.set(
+          'Dashboard charts could not be loaded. Please try again.',
+        );
+      },
     });
-  });
+  }
 
-  protected readonly totalItems = computed(
-    () => this.filteredRows().length,
+  protected readonly attendanceChartItems = computed<readonly ChartItem[]>(
+    () =>
+      this.attendance().map((statistic) => ({
+        label: statistic.date,
+        values: [
+          { label: 'Present', value: statistic.present, color: '#2563eb' },
+          { label: 'Absent', value: statistic.absent, color: '#ef4444' },
+          { label: 'On leave', value: statistic.on_leave, color: '#f59e0b' },
+        ],
+      })),
   );
 
-  protected readonly pageRows = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
-    return this.filteredRows().slice(start, start + this.pageSize);
-  });
+  protected readonly departmentChartItems = computed<readonly ChartItem[]>(
+    () =>
+      this.departments().map((statistic) => ({
+        label: statistic.department,
+        values: [
+          {
+            label: 'Employees',
+            value: statistic.employee_count,
+            color: '#2563eb',
+          },
+        ],
+      })),
+  );
 
-  protected handleSearch(value: string): void {
-    this.searchQuery.set(value);
-    this.currentPage.set(1);
+  protected dismissSummaryError(): void {
+    this.summaryError.set('');
   }
 
-  protected handleFilter(value: string): void {
-    this.filterValue.set(value);
-    this.currentPage.set(1);
-  }
-
-  protected clearFilters(): void {
-    this.searchQuery.set('');
-    this.filterValue.set('');
-    this.currentPage.set(1);
-  }
-
-  protected handleSort(change: SortChange): void {
-    this.sortKey.set(change.key);
-    this.sortDirection.set(change.direction);
-  }
-
-  protected handlePageChange(page: number): void {
-    this.currentPage.set(page);
-  }
-
-  protected toggleLoading(): void {
-    this.loading.update((isLoading) => !isLoading);
-  }
-
-  protected handleRowSelection(row: TableRow): void {
-    this.alertMessage.set(`Selected ${String(row['name'] ?? 'employee')}.`);
-    this.alertVisible.set(true);
-  }
-
-  protected openConfirmation(): void {
-    this.confirmationOpen.set(true);
-  }
-
-  protected confirmAction(): void {
-    this.confirmationOpen.set(false);
-    this.alertMessage.set('The confirmation action was accepted.');
-    this.alertVisible.set(true);
-  }
-
-  protected cancelAction(): void {
-    this.confirmationOpen.set(false);
-  }
-
-  protected dismissAlert(): void {
-    this.alertVisible.set(false);
+  protected dismissChartError(): void {
+    this.chartError.set('');
   }
 }
