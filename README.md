@@ -275,6 +275,9 @@ npm install
 npm start
 ```
 
+The Angular development server uses `proxy.conf.json` to forward `/api`
+requests to FastAPI at `http://127.0.0.1:8000`.
+
 Open:
 
 ```text
