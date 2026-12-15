@@ -43,6 +43,13 @@ class EmployeeService:
 
         return employee
 
+    def get_by_user_id(self, user_id: int) -> Employee:
+        employee = self.repository.get_by_user_id(user_id)
+        if employee is None:
+            raise EmployeeNotFoundError("Employee profile not found")
+
+        return employee
+
     def update(
         self,
         employee_id: int,
@@ -55,6 +62,19 @@ class EmployeeService:
             existing = self.repository.get_by_email(updates["email"])
             if existing is not None and existing.id != employee.id:
                 raise EmployeeConflictError("Employee email already exists")
+
+        for field, value in updates.items():
+            setattr(employee, field, value)
+
+        return self.repository.update(employee)
+
+    def update_profile(
+        self,
+        user_id: int,
+        request,
+    ) -> Employee:
+        employee = self.get_by_user_id(user_id)
+        updates = request.model_dump(exclude_unset=True)
 
         for field, value in updates.items():
             setattr(employee, field, value)

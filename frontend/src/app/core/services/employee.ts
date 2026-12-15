@@ -6,6 +6,7 @@ import {
   EmployeeCreateRequest,
   EmployeeListParams,
   EmployeeListResponse,
+  EmployeeProfileUpdateRequest,
   EmployeeUpdateRequest,
 } from '../models/employee';
 
@@ -34,6 +35,21 @@ export class EmployeeService {
   getById(employeeId: number): Observable<Employee> {
     return this.http.get<Employee>(
       `${this.apiUrl}/${employeeId}`,
+    );
+  }
+
+  getMyProfile(): Observable<Employee> {
+    return this.http.get<Employee>(
+      `${this.apiUrl}/me`,
+    );
+  }
+
+  updateMyProfile(
+    request: EmployeeProfileUpdateRequest,
+  ): Observable<Employee> {
+    return this.http.put<Employee>(
+      `${this.apiUrl}/me`,
+      request,
     );
   }
 

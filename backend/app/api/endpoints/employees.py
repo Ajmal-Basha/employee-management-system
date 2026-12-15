@@ -4,12 +4,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.authorization import require_roles
+from app.core.dependencies import get_current_user
 from app.database.session import get_db
 from app.models.employee import EmployeeStatus
 from app.models.user import User, UserRole
 from app.schemas.employee import (
     EmployeeCreate,
     EmployeeListResponse,
+    EmployeeProfileUpdate,
     EmployeeResponse,
     EmployeeUpdate,
 )
@@ -84,6 +86,43 @@ def list_employees(
         page=page,
         page_size=page_size,
     )
+
+
+@router.get("/me", response_model=EmployeeResponse)
+def get_my_employee_profile(
+    current_user: User = Depends(get_current_user),
+    service: EmployeeService = Depends(_get_service),
+) -> EmployeeResponse:
+    """Return the employee profile linked to the authenticated user."""
+
+    try:
+        employee = service.get_by_user_id(current_user.id)
+    except EmployeeNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error),
+        ) from error
+
+    return EmployeeResponse.model_validate(employee)
+
+
+@router.put("/me", response_model=EmployeeResponse)
+def update_my_employee_profile(
+    request: EmployeeProfileUpdate,
+    current_user: User = Depends(get_current_user),
+    service: EmployeeService = Depends(_get_service),
+) -> EmployeeResponse:
+    """Update permitted personal fields for the authenticated employee."""
+
+    try:
+        employee = service.update_profile(current_user.id, request)
+    except EmployeeNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error),
+        ) from error
+
+    return EmployeeResponse.model_validate(employee)
 
 
 @router.get("/{employee_id}", response_model=EmployeeResponse)

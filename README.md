@@ -3,9 +3,9 @@
 A full-stack Employee Management System built with Angular, FastAPI,
 SQLAlchemy, and MySQL.
 
-> Current stage: Phase 6 is complete. Authentication, dashboard foundations,
-> and employee CRUD are implemented. Department management and employee
-> profile are the next development milestones.
+> Current stage: Phase 7 is complete. Authentication, dashboard foundations,
+> employee CRUD, department management, and employee profile are implemented.
+> Attendance and leave management are the next development milestones.
 
 ## Project overview
 
@@ -28,17 +28,17 @@ The frontend runs on `http://localhost:4200`. The backend runs on
 - Phase 5: Dashboard APIs, summary cards, and chart UI
 - Phase 6: Employee database, CRUD APIs, Angular list/form/details pages,
   validation, and integration tests
+- Phase 7: Department CRUD, department employee view, safe deletion, and
+  employee profile management
 
 ### Current milestone
 
-The project has a working authentication flow, dashboard foundation, and
-complete employee CRUD workflow. The next milestone is department management
-and employee profile functionality.
+The project has working authentication, dashboard, employee CRUD, department
+management, and employee profile workflows. The next milestone is attendance
+management.
 
 ### Upcoming
 
-- Department management
-- Employee profile
 - Attendance management
 - Leave management
 - Reports and analytics
@@ -82,6 +82,26 @@ and employee profile functionality.
 - Frontend and backend validation
 - API error mapping
 - Admin/HR authorization
+
+### Department management
+
+- Department create, read, update, and delete APIs
+- Department search, status filter, sorting, and pagination
+- Department head employee assignment
+- Department employee count
+- Department employee view
+- Safe deletion when employees are assigned
+- Reactive create/edit form
+- Department details page
+- Admin/HR authorization
+
+### Employee profile
+
+- Authenticated employee profile API
+- Own-profile get/update workflow
+- Permitted phone, birth date, address, and photo updates
+- Profile loading and error states
+- Profile success notifications
 
 ### Frontend architecture
 
@@ -134,6 +154,13 @@ GET    /api/employees/{id}
 POST   /api/employees
 PUT    /api/employees/{id}
 DELETE /api/employees/{id}
+```
+
+The authenticated employee profile endpoints are:
+
+```text
+GET /api/employees/me
+PUT /api/employees/me
 ```
 
 ## Technology stack
@@ -371,12 +398,33 @@ DELETE /api/employees/{id}
 
 Employee endpoints require an authenticated Admin or HR role.
 
+The authenticated employee profile endpoints are available to any linked
+employee account:
+
+```text
+GET /api/employees/me
+PUT /api/employees/me
+```
+
+### Departments
+
+```text
+GET    /api/departments
+GET    /api/departments/{id}
+GET    /api/departments/{id}/employees
+POST   /api/departments
+PUT    /api/departments/{id}
+DELETE /api/departments/{id}
+```
+
+Department endpoints require an authenticated Admin or HR role.
+
 ## Testing
 
 At the current verification point:
 
-- Backend: 43 tests passing
-- Frontend: 80 tests passing
+- Backend: 54 tests passing
+- Frontend: 91 tests passing
 - Angular production build: successful
 
 ### Backend tests
@@ -404,6 +452,10 @@ The backend tests cover:
 - Employee repository and service CRUD
 - Employee endpoint CRUD, pagination, validation, and authorization
 - Live MySQL connection smoke test
+- Department service and endpoint CRUD
+- Department safe-deletion behavior
+- Department employee-view endpoint
+- Employee profile get/update endpoint
 
 ### Frontend build
 
@@ -453,18 +505,16 @@ feat: implement employee management
 
 The following modules are not implemented yet:
 
-- Department CRUD
 - Attendance management
 - Leave management
-- Employee profile
 - Reports and analytics
 - Production deployment
 
 The dashboard currently uses real API contracts, but its summary counts and
 chart datasets remain placeholder values until the dashboard aggregation
 queries are connected to employee, department, attendance, and leave data.
-Employee records can already be created and managed through the employee CRUD
-workflow.
+Employee and department records can already be created and managed through
+their completed CRUD workflows.
 
 ## Repository
 

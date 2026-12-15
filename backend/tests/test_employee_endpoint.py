@@ -1,3 +1,6 @@
+from datetime import date
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -8,6 +11,12 @@ from app.database.base import Base
 from app.database.session import get_db
 from app.main import app
 from app.models.department import Department
+from app.models.employee import (
+    Employee,
+    EmployeeStatus,
+    EmploymentType,
+    Gender,
+)
 from app.models.user import User, UserRole
 
 
@@ -164,6 +173,58 @@ def test_list_employees_supports_search_and_pagination() -> None:
     assert body["page"] == 1
     assert body["page_size"] == 1
     assert len(body["items"]) == 1
+
+
+def test_current_employee_profile_get_and_update() -> None:
+    with TestingSessionLocal() as db:
+        user = User(
+            email="employee@example.com",
+            password_hash="hashed-password",
+            full_name="Employee User",
+            role=UserRole.employee,
+            is_active=True,
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+
+        db.add(
+            Employee(
+                employee_id="EMP-PROFILE",
+                user_id=user.id,
+                first_name="Amina",
+                last_name="Khan",
+                email="amina@example.com",
+                phone_number="9876543210",
+                gender=Gender.female,
+                department_id=1,
+                designation="Software Engineer",
+                joining_date=date(2026, 1, 15),
+                employment_type=EmploymentType.full_time,
+                salary=50000,
+                status=EmployeeStatus.active,
+            ),
+        )
+        db.commit()
+        user_id = user.id
+
+    app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
+        id=user_id,
+    )
+
+    get_response = client.get("/api/employees/me")
+    assert get_response.status_code == 200
+    assert get_response.json()["employee_id"] == "EMP-PROFILE"
+
+    update_response = client.put(
+        "/api/employees/me",
+        json={
+            "phone_number": "9123456780",
+            "address": "Updated address",
+        },
+    )
+    assert update_response.status_code == 200
+    assert update_response.json()["phone_number"] == "9123456780"
 
 
 def test_employee_endpoint_rejects_employee_role() -> None:

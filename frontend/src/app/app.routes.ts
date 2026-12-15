@@ -69,10 +69,36 @@ export const routes: Routes = [
         path: 'departments',
         canActivate: [roleGuard],
         data: { roles: ['admin', 'hr'] },
-        loadComponent: () =>
-          import(
-            './features/departments/departments-page/departments-page'
-          ).then((module) => module.DepartmentsPage),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import(
+                './features/departments/departments-page/departments-page'
+              ).then((module) => module.DepartmentsPage),
+          },
+          {
+            path: 'new',
+            loadComponent: () =>
+              import(
+                './features/departments/department-form-page/department-form-page'
+              ).then((module) => module.DepartmentFormPage),
+          },
+          {
+            path: ':id/edit',
+            loadComponent: () =>
+              import(
+                './features/departments/department-form-page/department-form-page'
+              ).then((module) => module.DepartmentFormPage),
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import(
+                './features/departments/department-details-page/department-details-page'
+              ).then((module) => module.DepartmentDetailsPage),
+          },
+        ],
       },
       {
         path: 'attendance',

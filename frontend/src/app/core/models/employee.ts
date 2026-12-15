@@ -36,6 +36,13 @@ export type EmployeeUpdateRequest = Partial<
   Omit<EmployeeCreateRequest, 'employee_id' | 'user_id'>
 >;
 
+export interface EmployeeProfileUpdateRequest {
+  phone_number?: string;
+  date_of_birth?: string | null;
+  address?: string | null;
+  profile_photo_url?: string | null;
+}
+
 export interface Employee {
   id: number;
   employee_id: string;

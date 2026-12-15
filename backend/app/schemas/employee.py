@@ -67,6 +67,15 @@ class EmployeeUpdate(BaseModel):
     reporting_manager_id: int | None = Field(default=None, gt=0)
 
 
+class EmployeeProfileUpdate(BaseModel):
+    """Permitted fields an employee may update on their own profile."""
+
+    phone_number: str | None = Field(default=None, pattern=r"^\d{10}$")
+    date_of_birth: date | None = None
+    address: str | None = Field(default=None, max_length=2000)
+    profile_photo_url: str | None = Field(default=None, max_length=500)
+
+
 class EmployeeResponse(EmployeeBase):
     """Response schema for an employee."""
 

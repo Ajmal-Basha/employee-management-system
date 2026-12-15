@@ -1,0 +1,80 @@
+<section class="page-container department-form-page">
+  <app-page-header
+    [title]="isEdit() ? 'Edit department' : 'Add department'"
+    [subtitle]="isEdit()
+      ? 'Update the selected department.'
+      : 'Create a new department.'"
+  />
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading department..." />
+  } @else {
+    @if (errorMessage()) {
+      <app-alert-message
+        type="error"
+        [message]="errorMessage()"
+        [dismissible]="true"
+        (dismissed)="dismissError()"
+      />
+    }
+
+    <form class="department-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div>
+        <label class="form-label" for="name">Department name</label>
+        <input id="name" class="form-control" formControlName="name" />
+        <app-form-field-error
+          [control]="form.controls.name"
+          fieldName="Department name"
+        />
+      </div>
+
+      <div>
+        <label class="form-label" for="status">Status</label>
+        <select id="status" class="form-select" formControlName="status">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="form-label" for="head_employee_id">
+          Department head employee ID
+        </label>
+        <input
+          id="head_employee_id"
+          class="form-control"
+          type="number"
+          formControlName="head_employee_id"
+        />
+      </div>
+
+      <div class="full-width">
+        <label class="form-label" for="description">Description</label>
+        <textarea
+          id="description"
+          class="form-control"
+          rows="4"
+          formControlName="description"
+        ></textarea>
+      </div>
+
+      <div class="form-actions full-width">
+        <button class="btn btn-outline-secondary" type="button" (click)="cancel()">
+          Cancel
+        </button>
+        <button
+          class="btn btn-primary"
+          type="submit"
+          [disabled]="form.invalid || submitting()"
+        >
+          @if (submitting()) {
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            Saving...
+          } @else {
+            {{ isEdit() ? 'Save changes' : 'Create department' }}
+          }
+        </button>
+      </div>
+    </form>
+  }
+</section>

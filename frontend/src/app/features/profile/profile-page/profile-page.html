@@ -1,4 +1,107 @@
-<section class="page-container">
-  <h1>My Profile</h1>
-  <p class="text-secondary">Profile management will be implemented in Phase 7.</p>
+<section class="page-container profile-page">
+  <app-page-header
+    title="My Profile"
+    subtitle="View your employee details and update permitted personal fields."
+  />
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading profile..." />
+  } @else if (errorMessage()) {
+    <app-alert-message
+      type="error"
+      [message]="errorMessage()"
+      [dismissible]="true"
+      (dismissed)="dismissError()"
+    />
+  } @else if (employee(); as employee) {
+    @if (successMessage()) {
+      <app-alert-message
+        type="success"
+        [message]="successMessage()"
+        [dismissible]="true"
+        (dismissed)="dismissSuccess()"
+      />
+    }
+
+    <section class="profile-card">
+      <div class="profile-header">
+        <span class="profile-avatar">
+          {{ employee.first_name.charAt(0) }}{{ employee.last_name.charAt(0) }}
+        </span>
+        <div>
+          <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+          <p>{{ employee.employee_id }} · {{ employee.designation }}</p>
+        </div>
+      </div>
+
+      <dl class="profile-grid">
+        <div><dt>Email</dt><dd>{{ employee.email }}</dd></div>
+        <div><dt>Department ID</dt><dd>{{ employee.department_id }}</dd></div>
+        <div><dt>Joining date</dt><dd>{{ employee.joining_date }}</dd></div>
+        <div><dt>Employment type</dt><dd>{{ employee.employment_type }}</dd></div>
+        <div><dt>Status</dt><dd>{{ employee.status }}</dd></div>
+      </dl>
+
+      <form class="profile-form" [formGroup]="form" (ngSubmit)="save()">
+        <div>
+          <label class="form-label" for="phone_number">Phone number</label>
+          <input
+            id="phone_number"
+            class="form-control"
+            formControlName="phone_number"
+          />
+          <app-form-field-error
+            [control]="form.controls.phone_number"
+            fieldName="Phone number"
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="date_of_birth">Date of birth</label>
+          <input
+            id="date_of_birth"
+            class="form-control"
+            type="date"
+            formControlName="date_of_birth"
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="profile_photo_url">
+            Profile photo URL
+          </label>
+          <input
+            id="profile_photo_url"
+            class="form-control"
+            formControlName="profile_photo_url"
+          />
+        </div>
+
+        <div class="full-width">
+          <label class="form-label" for="address">Address</label>
+          <textarea
+            id="address"
+            class="form-control"
+            rows="3"
+            formControlName="address"
+          ></textarea>
+        </div>
+
+        <div class="form-actions full-width">
+          <button
+            class="btn btn-primary"
+            type="submit"
+            [disabled]="form.invalid || saving()"
+          >
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              Saving...
+            } @else {
+              Save profile
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+  }
 </section>

@@ -110,4 +110,21 @@ describe('EmployeeService', () => {
     request.flush(null);
     http.verify();
   });
+
+  it('should get and update the current employee profile', () => {
+    service.getMyProfile().subscribe();
+    let http = TestBed.inject(HttpTestingController);
+    let request = http.expectOne('/api/employees/me');
+    expect(request.request.method).toBe('GET');
+    request.flush(employee);
+
+    service.updateMyProfile({
+      phone_number: '9123456780',
+      address: 'Updated address',
+    }).subscribe();
+    request = http.expectOne('/api/employees/me');
+    expect(request.request.method).toBe('PUT');
+    request.flush(employee);
+    http.verify();
+  });
 });

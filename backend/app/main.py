@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.endpoints.auth import router as auth_router
 from app.api.endpoints.dashboard import router as dashboard_router
+from app.api.endpoints.departments import router as departments_router
 from app.api.endpoints.employees import router as employees_router
 from app.core.config import get_settings
 
@@ -27,6 +28,12 @@ app.include_router(
     auth_router,
     prefix=f"{settings.api_v1_prefix}/auth",
     tags=["Authentication"],
+)
+
+app.include_router(
+    departments_router,
+    prefix=f"{settings.api_v1_prefix}/departments",
+    tags=["Departments"],
 )
 
 app.include_router(
