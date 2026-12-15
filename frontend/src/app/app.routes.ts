@@ -34,10 +34,36 @@ export const routes: Routes = [
         path: 'employees',
         canActivate: [roleGuard],
         data: { roles: ['admin', 'hr'] },
-        loadComponent: () =>
-          import(
-            './features/employees/employees-page/employees-page'
-          ).then((module) => module.EmployeesPage),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import(
+                './features/employees/employees-page/employees-page'
+              ).then((module) => module.EmployeesPage),
+          },
+          {
+            path: 'new',
+            loadComponent: () =>
+              import(
+                './features/employees/employee-form-page/employee-form-page'
+              ).then((module) => module.EmployeeFormPage),
+          },
+          {
+            path: ':id/edit',
+            loadComponent: () =>
+              import(
+                './features/employees/employee-form-page/employee-form-page'
+              ).then((module) => module.EmployeeFormPage),
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import(
+                './features/employees/employee-details-page/employee-details-page'
+              ).then((module) => module.EmployeeDetailsPage),
+          },
+        ],
       },
       {
         path: 'departments',

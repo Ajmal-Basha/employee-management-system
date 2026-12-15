@@ -1,0 +1,69 @@
+<section class="page-container employee-details-page">
+  @if (loading()) {
+    <app-loading-indicator label="Loading employee details..." />
+  } @else if (errorMessage()) {
+    <app-alert-message
+      type="error"
+      [message]="errorMessage()"
+      [dismissible]="true"
+      (dismissed)="dismissError()"
+    />
+  } @else if (employee(); as employee) {
+    <app-page-header
+      [title]="employee.first_name + ' ' + employee.last_name"
+      [subtitle]="employee.employee_id + ' · ' + employee.designation"
+      actionLabel="Edit employee"
+      actionIcon="bi-pencil"
+      (action)="edit()"
+    />
+
+    <section class="details-card">
+      <div class="details-header">
+        <span class="employee-avatar">
+          {{ employee.first_name.charAt(0) }}{{ employee.last_name.charAt(0) }}
+        </span>
+        <div>
+          <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+          <p>{{ employee.designation }}</p>
+        </div>
+        <app-status-badge [status]="employee.status" />
+      </div>
+
+      <dl class="details-grid">
+        <div><dt>Employee ID</dt><dd>{{ employee.employee_id }}</dd></div>
+        <div><dt>Email</dt><dd>{{ employee.email }}</dd></div>
+        <div><dt>Phone</dt><dd>{{ employee.phone_number }}</dd></div>
+        <div><dt>Gender</dt><dd>{{ employee.gender }}</dd></div>
+        <div><dt>Department ID</dt><dd>{{ employee.department_id }}</dd></div>
+        <div><dt>Joining date</dt><dd>{{ employee.joining_date }}</dd></div>
+        <div><dt>Employment type</dt><dd>{{ employee.employment_type }}</dd></div>
+        <div><dt>Salary</dt><dd>{{ employee.salary }}</dd></div>
+        <div><dt>Reporting manager ID</dt><dd>{{ employee.reporting_manager_id ?? 'Not assigned' }}</dd></div>
+        <div><dt>User account ID</dt><dd>{{ employee.user_id ?? 'Not linked' }}</dd></div>
+      </dl>
+
+      <div class="details-actions">
+        <button class="btn btn-outline-primary" type="button" (click)="edit()">
+          Edit
+        </button>
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+          (click)="openDeleteConfirmation()"
+        >
+          Delete
+        </button>
+      </div>
+    </section>
+
+    <app-confirmation-dialog
+      [open]="confirmationOpen()"
+      title="Delete employee"
+      [message]="'Delete ' + employee.first_name + ' ' + employee.last_name + '?'"
+      confirmLabel="Delete"
+      [destructive]="true"
+      (confirmed)="confirmDelete()"
+      (cancelled)="cancelDelete()"
+    />
+  }
+</section>

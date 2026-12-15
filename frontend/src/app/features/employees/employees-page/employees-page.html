@@ -1,4 +1,63 @@
-<section class="page-container">
-  <h1>Employees</h1>
-  <p class="text-secondary">Employee CRUD will be implemented in Phase 6.</p>
+<section class="page-container employees-page">
+  <app-page-header
+    title="Employees"
+    subtitle="Search, filter, sort, and browse employee records."
+    actionLabel="Add employee"
+    actionIcon="bi-person-plus"
+    (action)="handleAddEmployee()"
+  />
+
+  @if (noticeMessage()) {
+    <app-alert-message
+      type="info"
+      [message]="noticeMessage()"
+      [dismissible]="true"
+      (dismissed)="dismissNotice()"
+    />
+  }
+
+  @if (errorMessage()) {
+    <app-alert-message
+      type="error"
+      [message]="errorMessage()"
+      [dismissible]="true"
+      (dismissed)="dismissError()"
+    />
+    <button class="btn btn-outline-primary" type="button" (click)="loadEmployees()">
+      Retry
+    </button>
+  }
+
+  <app-search-filter-toolbar
+    [searchValue]="searchQuery()"
+    [filterValue]="filterValue()"
+    [filterOptions]="filterOptions"
+    searchPlaceholder="Search by ID, name, or email..."
+    filterPlaceholder="All statuses"
+    (searchChanged)="handleSearch($event)"
+    (filterChanged)="handleFilter($event)"
+    (cleared)="clearFilters()"
+  />
+
+  @if (loading()) {
+    <app-loading-indicator label="Loading employees..." />
+  } @else {
+    <app-data-table
+      [columns]="columns"
+      [rows]="employeeRows()"
+      [sortKey]="sortKey()"
+      [sortDirection]="sortDirection()"
+      emptyTitle="No employees found"
+      emptyMessage="Change the search or status filter to see employee records."
+      (rowSelected)="handleRowSelection($event)"
+      (sortChanged)="handleSort($event)"
+    />
+
+    <app-pagination
+      [currentPage]="currentPage()"
+      [pageSize]="pageSize"
+      [totalItems]="totalItems()"
+      (pageChange)="handlePageChange($event)"
+    />
+  }
 </section>

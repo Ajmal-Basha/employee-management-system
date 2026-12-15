@@ -3,9 +3,9 @@
 A full-stack Employee Management System built with Angular, FastAPI,
 SQLAlchemy, and MySQL.
 
-> Current stage: Phase 6 Step 1 is complete. Authentication, dashboard
-> foundations, and employee database models are implemented. Employee CRUD
-> APIs and UI are the next development milestone.
+> Current stage: Phase 6 is complete. Authentication, dashboard foundations,
+> and employee CRUD are implemented. Department management and employee
+> profile are the next development milestones.
 
 ## Project overview
 
@@ -26,17 +26,17 @@ The frontend runs on `http://localhost:4200`. The backend runs on
 - Phase 3: Reusable UI architecture and shared components
 - Phase 4: JWT authentication, sessions, guards, and role authorization
 - Phase 5: Dashboard APIs, summary cards, and chart UI
-- Phase 6 Step 1: Department and employee database models and migration
+- Phase 6: Employee database, CRUD APIs, Angular list/form/details pages,
+  validation, and integration tests
 
 ### Current milestone
 
 The project has a working authentication flow, dashboard foundation, and
-employee database schema. The next step is to implement employee CRUD
-business logic and REST endpoints.
+complete employee CRUD workflow. The next milestone is department management
+and employee profile functionality.
 
 ### Upcoming
 
-- Employee CRUD API and Angular UI
 - Department management
 - Employee profile
 - Attendance management
@@ -68,6 +68,20 @@ business logic and REST endpoints.
 - Responsive summary cards
 - CSS-based attendance and department charts
 - Loading, error, retry, and empty states
+
+### Employee management
+
+- Employee create, read, update, and delete APIs
+- Search by employee ID, name, or email
+- Department and status filtering
+- Sortable employee columns
+- Paginated employee list
+- Reactive create/edit form
+- Employee details page
+- Delete confirmation
+- Frontend and backend validation
+- API error mapping
+- Admin/HR authorization
 
 ### Frontend architecture
 
@@ -111,6 +125,16 @@ The employee model includes:
 - Active/inactive status
 - Salary and phone-number constraints
 - Created and updated timestamps
+
+Employee CRUD is available through:
+
+```text
+GET    /api/employees
+GET    /api/employees/{id}
+POST   /api/employees
+PUT    /api/employees/{id}
+DELETE /api/employees/{id}
+```
 
 ## Technology stack
 
@@ -333,12 +357,24 @@ GET /api/dashboard/department-statistics
 
 The dashboard endpoints require an authenticated Admin or HR role.
 
+### Employees
+
+```text
+GET    /api/employees
+GET    /api/employees/{id}
+POST   /api/employees
+PUT    /api/employees/{id}
+DELETE /api/employees/{id}
+```
+
+Employee endpoints require an authenticated Admin or HR role.
+
 ## Testing
 
 At the current verification point:
 
-- Backend: 28 tests passing
-- Frontend: 70 tests passing
+- Backend: 43 tests passing
+- Frontend: 80 tests passing
 - Angular production build: successful
 
 ### Backend tests
@@ -362,6 +398,10 @@ The backend tests cover:
 - Role authorization
 - Dashboard endpoint authorization
 - Initial administrator seed behavior
+- Employee schema validation
+- Employee repository and service CRUD
+- Employee endpoint CRUD, pagination, validation, and authorization
+- Live MySQL connection smoke test
 
 ### Frontend build
 
@@ -411,7 +451,6 @@ feat: implement employee management
 
 The following modules are not implemented yet:
 
-- Employee CRUD API and UI
 - Department CRUD
 - Attendance management
 - Leave management

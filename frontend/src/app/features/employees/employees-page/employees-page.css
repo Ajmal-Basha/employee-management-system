@@ -1,0 +1,12 @@
+.employees-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+app-search-filter-toolbar,
+app-data-table,
+app-pagination,
+app-loading-indicator {
+  display: block;
+}
