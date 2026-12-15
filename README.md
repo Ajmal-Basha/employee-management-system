@@ -3,9 +3,9 @@
 A full-stack Employee Management System built with Angular, FastAPI,
 SQLAlchemy, and MySQL.
 
-> Current status: authentication and dashboard foundations are implemented.
-> Employee, department, attendance, and leave CRUD modules are under
-> development.
+> Current stage: Phase 6 Step 1 is complete. Authentication, dashboard
+> foundations, and employee database models are implemented. Employee CRUD
+> APIs and UI are the next development milestone.
 
 ## Project overview
 
@@ -16,6 +16,33 @@ The application is organized as two separate projects:
 
 The frontend runs on `http://localhost:4200`. The backend runs on
 `http://127.0.0.1:8000`.
+
+## Development progress
+
+### Completed
+
+- Phase 1: Environment and backend foundation
+- Phase 2: Angular routing and responsive admin layout
+- Phase 3: Reusable UI architecture and shared components
+- Phase 4: JWT authentication, sessions, guards, and role authorization
+- Phase 5: Dashboard APIs, summary cards, and chart UI
+- Phase 6 Step 1: Department and employee database models and migration
+
+### Current milestone
+
+The project has a working authentication flow, dashboard foundation, and
+employee database schema. The next step is to implement employee CRUD
+business logic and REST endpoints.
+
+### Upcoming
+
+- Employee CRUD API and Angular UI
+- Department management
+- Employee profile
+- Attendance management
+- Leave management
+- Reports and analytics
+- Production deployment
 
 ## Current features
 
