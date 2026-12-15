@@ -202,6 +202,7 @@ Employee_Management_System/
 │   │   ├── core/
 │   │   ├── database/
 │   │   ├── models/
+│   │   ├── repositories/
 │   │   ├── schemas/
 │   │   ├── services/
 │   │   └── main.py
@@ -335,7 +336,8 @@ Open:
 http://localhost:4200
 ```
 
-The root route redirects to `/dashboard`.
+After authentication, the root route redirects to `/dashboard`. Unauthenticated
+users are redirected to `/login`.
 
 ## API endpoints
 
@@ -458,9 +460,11 @@ The following modules are not implemented yet:
 - Reports and analytics
 - Production deployment
 
-The dashboard currently uses real API contracts, but employee, department,
-attendance, and leave values remain zero or empty until their database modules
-are implemented.
+The dashboard currently uses real API contracts, but its summary counts and
+chart datasets remain placeholder values until the dashboard aggregation
+queries are connected to employee, department, attendance, and leave data.
+Employee records can already be created and managed through the employee CRUD
+workflow.
 
 ## Repository
 
