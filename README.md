@@ -1,172 +1,130 @@
 # Employee Management System
 
-[![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.128+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey)](#license)
+I built this full-stack Employee Management System to manage employees,
+departments, authentication, dashboards, employee profiles, and attendance
+from one application.
 
-A full-stack Employee Management System for administering employees,
-departments, and user profiles. The project combines an Angular 22
-single-page application with a modular FastAPI backend and a MySQL database.
+The project uses Angular for the frontend and FastAPI for the backend. MySQL
+is used for persistent data, with SQLAlchemy and Alembic managing the database
+models and migrations.
 
-**Repository:** [Ajmal-Basha/employee-management-system](https://github.com/Ajmal-Basha/employee-management-system)
+**GitHub Repository:** [Ajmal-Basha/employee-management-system](https://github.com/Ajmal-Basha/employee-management-system)
 
-## Table of Contents
+## Project Overview
 
-- [Project Status](#project-status)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [Project Architecture](#project-architecture)
-- [Getting Started](#getting-started)
-- [API Reference](#api-reference)
-- [Testing](#testing)
-- [Development Roadmap](#development-roadmap)
-- [Security](#security)
-- [Author](#author)
+This application provides a role-based administration system with separate
+experiences for Admin, HR, and Employee users.
 
-## Project Status
+Admin and HR users can manage employees and departments, review attendance,
+and use the protected dashboard. Employees can view and update their profile
+and record their daily attendance.
 
-The current implementation provides end-to-end authentication, protected
-dashboard views, employee administration, department administration, and
-self-service employee profiles.
+## Features
 
-| Phase | Status | Scope |
-| --- | --- | --- |
-| Environment and backend foundation | Complete | FastAPI, MySQL, SQLAlchemy, Alembic |
-| Angular application foundation | Complete | Routing, layout, standalone components |
-| Shared UI architecture | Complete | Reusable components and responsive styles |
-| Authentication | Complete | JWT, guards, interceptor, roles, session persistence |
-| Dashboard | Complete | Summary cards, attendance view, department distribution |
-| Employee management | Complete | CRUD, filtering, sorting, pagination, validation |
-| Department management | Complete | CRUD, department heads, employee view, safe deletion |
-| Employee profile | Complete | Authenticated profile get/update workflow |
-| Attendance management | Complete | Check-in/out, daily status, and attendance records |
-| Leave management | Planned | Leave requests and approval workflow |
+### Authentication
 
-## Key Features
-
-### Authentication and authorization
-
-- JWT-based login and bearer-token authentication
-- bcrypt password hashing
-- Admin, HR, and Employee roles
-- Protected routes and role-based route guards
-- Browser session persistence and login return URLs
-- Stateless logout and authenticated current-user endpoint
+- JWT-based login
+- Secure password hashing
+- Browser session persistence
+- Authenticated current-user API
+- Protected Angular routes
+- Role-based authorization for Admin, HR, and Employee users
+- Bearer-token HTTP interceptor
 
 ### Dashboard
 
-- Protected summary API
 - Employee, department, attendance, and leave summary values
-- Attendance statistics and department distribution endpoints
-- Responsive summary cards
-- Loading, error, retry, and empty states
+- Attendance statistics
+- Department distribution
+- Responsive summary cards and data states
 
-### Employee management
+### Employee Management
 
-- Create, view, edit, search, filter, sort, paginate, and deactivate employees
-- Employee ID and email uniqueness
-- Department assignment and reporting-manager relationship
-- Reactive forms with frontend and backend validation
-- Confirmation and API error handling
-- Admin/HR authorization
+- Add, edit, view, and delete employees
+- Search by employee ID, name, or email
+- Filter by department and employee status
+- Sort and paginate employee records
+- Assign departments and reporting managers
+- Validate employee data on both frontend and backend
 
-### Department management
+### Department Management
 
-- Department CRUD operations
-- Search, status filtering, sorting, and pagination
-- Department-head assignment
-- Department employee count and employee view
-- Safe deletion for departments with assigned employees
-- Department details and create/edit workflows
+- Create, edit, view, and delete departments
+- Assign a department head
+- Search, filter, sort, and paginate departments
+- View employees assigned to a department
+- Prevent department deletion while employees are assigned
 
-### Employee profile
+### Employee Profile
 
-- Authenticated own-profile view and update
-- Permitted updates for phone, birth date, address, and photo
-- Loading, error, success, and validation states
+- View the profile linked to the logged-in account
+- Update permitted personal information
+- Manage phone number, birth date, address, and profile photo URL
+- Display loading, validation, success, and error states
 
-### Attendance management
+### Attendance Management
 
 - Employee check-in and check-out
-- Linked employee-profile validation
-- Daily attendance status and worked-time calculation
-- Late, present, and half-day status classification
-- Admin/HR attendance record listing
-- Attendance date filtering
-- Admin manual attendance record creation
-
-### Application architecture
-
-- Standalone Angular components and lazy-loaded feature routes
-- Angular signals and typed reactive forms
-- Typed HttpClient services and a centralized auth interceptor
-- Modular FastAPI endpoints, schemas, repositories, and services
-- Pydantic models and SQLAlchemy ORM
-- Alembic database migrations
-- In-memory test database for backend endpoint tests
+- View today's attendance
+- Calculate worked minutes
+- Identify present, late, absent, and half-day records
+- Filter attendance records by date and employee
+- Allow Admin and HR users to create or update attendance records
 
 ## Technology Stack
 
 ### Frontend
 
-| Technology | Purpose |
-| --- | --- |
-| Angular 22 | Single-page application framework |
-| TypeScript | Typed frontend implementation |
-| Angular Router | Feature routing and route guards |
-| Reactive Forms | Data entry and validation |
-| RxJS | Reactive data flows |
-| Bootstrap 5 | Responsive UI components |
-| Bootstrap Icons | Interface iconography |
-| Vitest | Frontend unit and component tests |
+- Angular 22
+- TypeScript
+- Angular Router
+- Reactive Forms
+- HttpClient and RxJS
+- Angular signals
+- Bootstrap 5
+- Bootstrap Icons
+- Vitest
 
 ### Backend
 
-| Technology | Purpose |
-| --- | --- |
-| Python 3.11+ | Backend runtime |
-| FastAPI | REST API framework |
-| Pydantic | Request and response validation |
-| SQLAlchemy | Database ORM |
-| Alembic | Schema migrations |
-| PyMySQL | MySQL database driver |
-| python-jose | JWT handling |
-| passlib/bcrypt | Password hashing |
-| pytest / HTTPX | Backend and API testing |
+- Python 3.11+
+- FastAPI
+- Pydantic
+- SQLAlchemy
+- Alembic
+- PyMySQL
+- python-jose
+- passlib and bcrypt
+- pytest and HTTPX
 
 ### Database
 
 - MySQL 8
-- UTF-8 (utf8mb4) character encoding
 
-## Project Architecture
+## Project Structure
 
 ```text
 Employee_Management_System/
 ├── frontend/
-│   ├── src/app/
-│   │   ├── core/
-│   │   │   ├── guards/
-│   │   │   ├── interceptors/
-│   │   │   ├── models/
-│   │   │   └── services/
-│   │   ├── features/
-│   │   │   ├── auth/
-│   │   │   ├── dashboard/
-│   │   │   ├── employees/
-│   │   │   ├── departments/
-│   │   │   ├── profile/
-│   │   │   ├── attendance/
-│   │   │   ├── leaves/
-│   │   │   └── reports/
-│   │   └── shared/
-│   ├── angular.json
-│   └── package.json
+│   └── src/app/
+│       ├── core/
+│       │   ├── guards/
+│       │   ├── interceptors/
+│       │   ├── models/
+│       │   └── services/
+│       ├── features/
+│       │   ├── auth/
+│       │   ├── dashboard/
+│       │   ├── employees/
+│       │   ├── departments/
+│       │   ├── attendance/
+│       │   ├── leaves/
+│       │   ├── reports/
+│       │   ├── profile/
+│       │   └── settings/
+│       └── shared/
 ├── backend/
 │   ├── alembic/
-│   │   └── versions/
 │   ├── app/
 │   │   ├── api/endpoints/
 │   │   ├── core/
@@ -178,15 +136,12 @@ Employee_Management_System/
 │   ├── tests/
 │   ├── .env.example
 │   └── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+## Prerequisites
 
-### Prerequisites
-
-- Windows 10 or Windows 11
+- Windows 10 or 11
 - Node.js 24 or newer
 - npm 11 or newer
 - Angular CLI 22
@@ -194,16 +149,18 @@ Employee_Management_System/
 - MySQL 8
 - Git
 
-### 1. Clone the repository
+## Getting Started
+
+Clone the repository:
 
 ```powershell
 git clone https://github.com/Ajmal-Basha/employee-management-system.git
 cd employee-management-system
 ```
 
-### 2. Configure the backend
+### Backend Setup
 
-Create the Python virtual environment:
+Create a virtual environment and install dependencies:
 
 ```powershell
 python -m venv backend\.venv
@@ -217,25 +174,16 @@ Create the MySQL database:
 CREATE DATABASE employee_management
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-
-CREATE USER 'ems_user'@'localhost'
-  IDENTIFIED BY 'change-me';
-
-GRANT ALL PRIVILEGES ON employee_management.*
-  TO 'ems_user'@'localhost';
-
-FLUSH PRIVILEGES;
 ```
 
-Create the environment file:
+Copy the example environment file:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
 ```
 
-Update `backend\.env` with the database password, JWT secret, and initial
-administrator credentials. Use a long random JWT secret and never commit
-the environment file.
+Add the MySQL credentials, JWT secret, and initial administrator credentials
+to `backend\.env`. Do not commit the real environment file.
 
 Apply migrations:
 
@@ -245,7 +193,7 @@ Set-Location backend
 Set-Location ..
 ```
 
-Seed the initial administrator:
+Seed the first administrator:
 
 ```powershell
 Set-Location backend
@@ -253,7 +201,7 @@ Set-Location backend
 Set-Location ..
 ```
 
-### 3. Start the backend
+Start the backend:
 
 ```powershell
 backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload
@@ -265,7 +213,7 @@ The backend is available at:
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - Health check: `http://127.0.0.1:8000/health`
 
-### 4. Configure and start the frontend
+### Frontend Setup
 
 ```powershell
 Set-Location frontend
@@ -273,19 +221,12 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`. The Angular development server forwards `/api`
-requests to FastAPI through `proxy.conf.json`.
+Open `http://localhost:4200`.
 
-After authentication, the root route redirects to `/dashboard`. Users who are
-not signed in are redirected to `/login`.
+The Angular application forwards `/api` requests to the FastAPI backend
+through `proxy.conf.json`.
 
-## API Reference
-
-### System
-
-```text
-GET /health
-```
+## API Endpoints
 
 ### Authentication
 
@@ -303,8 +244,6 @@ GET /api/dashboard/attendance
 GET /api/dashboard/department-statistics
 ```
 
-Dashboard endpoints require an authenticated Admin or HR role.
-
 ### Employees
 
 ```text
@@ -314,13 +253,9 @@ POST   /api/employees
 PUT    /api/employees/{id}
 DELETE /api/employees/{id}
 
-GET    /api/employees/me
-PUT    /api/employees/me
+GET  /api/employees/me
+PUT  /api/employees/me
 ```
-
-Administrative employee endpoints require an authenticated Admin or HR role.
-The profile endpoints are available to an authenticated account linked to an
-employee record.
 
 ### Departments
 
@@ -333,8 +268,6 @@ PUT    /api/departments/{id}
 DELETE /api/departments/{id}
 ```
 
-Department endpoints require an authenticated Admin or HR role.
-
 ### Attendance
 
 ```text
@@ -346,87 +279,71 @@ POST /api/attendance
 PUT  /api/attendance/{attendance_id}
 ```
 
-Employee self-service endpoints require an authenticated linked employee
-profile. Record listing and manual administration require an Admin or HR role.
-
-Interactive API documentation is available through Swagger UI at
-`/docs` and ReDoc at `/redoc`.
-
 ## Testing
 
-Current verification status:
+I verified the project with backend tests, frontend tests, and a production
+Angular build.
+
+Current status:
 
 - Backend: 56 tests passing
 - Frontend: 91 tests passing
 - Angular production build: successful
 
-### Run backend tests
-
-From the project root:
+Run backend tests:
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest backend\tests -q
 ```
 
-Backend coverage includes authentication, authorization, dashboard contracts,
-user and employee models, employee and department CRUD, safe department
-deletion, employee profile updates, migrations, password hashing, JWT handling,
-and seed behavior.
-
-### Run frontend tests
-
-From `frontend/`:
+Run frontend tests:
 
 ```powershell
+Set-Location frontend
 npm test -- --watch=false
 ```
 
-### Create a frontend production build
-
-From `frontend/`:
+Create a production frontend build:
 
 ```powershell
 npm run build
 ```
 
-## Development Roadmap
+## Development Status
 
-- Implement leave requests, balances, approvals, and calendar views
-- Extend dashboard aggregation with live attendance and leave data
-- Add reports and downloadable analytics
-- Add production deployment configuration and CI/CD
+The main modules are implemented:
+
+- Authentication and role authorization
+- Protected dashboard
+- Employee CRUD
+- Department CRUD
+- Employee profile
+- Attendance check-in, check-out, and record management
+
+The next planned work is:
+
+- Leave management
+- Reporting and analytics
+- Dashboard aggregation with live attendance and leave data
+- Production deployment
+- CI/CD automation
 
 ## Security
 
-- Never commit `backend/.env` or database credentials
-- Use a strong, randomly generated JWT secret
-- Replace development database and seed passwords
-- Restrict CORS origins to trusted frontend domains
-- Enforce HTTPS and secure cookie/session practices in production
-- Rotate exposed credentials immediately
-- Restrict MySQL access to required application hosts
-
-## Development Workflow
-
-- `main` is the primary branch
-- Feature branches use conventional, focused changes
-- Conventional commits are used for implementation and documentation history
-- Pull Requests are used before merging feature work
-
-Example:
-
-```text
-feature/attendance-management
-feat: implement attendance tracking
-```
-
-## License
-
-License information has not yet been specified for this repository.
+- Never commit `backend/.env`
+- Use a strong JWT secret
+- Replace development database credentials
+- Restrict CORS origins to trusted domains
+- Use HTTPS in production
+- Rotate credentials immediately if they are exposed
 
 ## Author
 
 **Ajmal Basha**
 
 - GitHub: [@Ajmal-Basha](https://github.com/Ajmal-Basha)
-- Repository: [employee-management-system](https://github.com/Ajmal-Basha/employee-management-system)
+- Project: [Employee Management System](https://github.com/Ajmal-Basha/employee-management-system)
+
+## License
+
+License information has not been specified for this repository.
