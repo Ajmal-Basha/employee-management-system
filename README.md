@@ -41,7 +41,7 @@ self-service employee profiles.
 | Employee management | Complete | CRUD, filtering, sorting, pagination, validation |
 | Department management | Complete | CRUD, department heads, employee view, safe deletion |
 | Employee profile | Complete | Authenticated profile get/update workflow |
-| Attendance management | Planned | Attendance records and reporting |
+| Attendance management | Complete | Check-in/out, daily status, and attendance records |
 | Leave management | Planned | Leave requests and approval workflow |
 
 ## Key Features
@@ -86,6 +86,16 @@ self-service employee profiles.
 - Authenticated own-profile view and update
 - Permitted updates for phone, birth date, address, and photo
 - Loading, error, success, and validation states
+
+### Attendance management
+
+- Employee check-in and check-out
+- Linked employee-profile validation
+- Daily attendance status and worked-time calculation
+- Late, present, and half-day status classification
+- Admin/HR attendance record listing
+- Attendance date filtering
+- Admin manual attendance record creation
 
 ### Application architecture
 
@@ -325,6 +335,20 @@ DELETE /api/departments/{id}
 
 Department endpoints require an authenticated Admin or HR role.
 
+### Attendance
+
+```text
+GET  /api/attendance/me/today
+POST /api/attendance/me/check-in
+POST /api/attendance/me/check-out
+GET  /api/attendance
+POST /api/attendance
+PUT  /api/attendance/{attendance_id}
+```
+
+Employee self-service endpoints require an authenticated linked employee
+profile. Record listing and manual administration require an Admin or HR role.
+
 Interactive API documentation is available through Swagger UI at
 `/docs` and ReDoc at `/redoc`.
 
@@ -332,7 +356,7 @@ Interactive API documentation is available through Swagger UI at
 
 Current verification status:
 
-- Backend: 54 tests passing
+- Backend: 56 tests passing
 - Frontend: 91 tests passing
 - Angular production build: successful
 
@@ -367,7 +391,6 @@ npm run build
 
 ## Development Roadmap
 
-- Implement attendance check-in, check-out, history, and reporting
 - Implement leave requests, balances, approvals, and calendar views
 - Extend dashboard aggregation with live attendance and leave data
 - Add reports and downloadable analytics

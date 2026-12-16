@@ -102,8 +102,6 @@ export const routes: Routes = [
       },
       {
         path: 'attendance',
-        canActivate: [roleGuard],
-        data: { roles: ['admin', 'hr'] },
         loadComponent: () =>
           import(
             './features/attendance/attendance-page/attendance-page'

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.endpoints.auth import router as auth_router
+from app.api.endpoints.attendance import router as attendance_router
 from app.api.endpoints.dashboard import router as dashboard_router
 from app.api.endpoints.departments import router as departments_router
 from app.api.endpoints.employees import router as employees_router
@@ -28,6 +29,12 @@ app.include_router(
     auth_router,
     prefix=f"{settings.api_v1_prefix}/auth",
     tags=["Authentication"],
+)
+
+app.include_router(
+    attendance_router,
+    prefix=f"{settings.api_v1_prefix}/attendance",
+    tags=["Attendance"],
 )
 
 app.include_router(
