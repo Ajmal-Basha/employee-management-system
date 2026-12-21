@@ -18,3 +18,13 @@ export interface LoginResponse {
   token_type: 'bearer';
   user: AuthUser;
 }
+
+export interface ProfileUpdateRequest {
+  email: string;
+  full_name: string;
+}
+
+export interface PasswordChangeRequest {
+  current_password: string;
+  new_password: string;
+}

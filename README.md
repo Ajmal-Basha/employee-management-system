@@ -319,11 +319,14 @@ The main modules are implemented:
 - Department CRUD
 - Employee profile
 - Attendance check-in, check-out, and record management
+- Leave requests, approval, rejection, and cancellation
+- Overlapping leave-request validation
+- Live dashboard aggregation
+- Employee, attendance, and leave reports with CSV export
+- Account profile and password management
 
 The next planned work is:
 
-- Leave management
-- Reporting and analytics
 - Dashboard aggregation with live attendance and leave data
 - Production deployment
 - CI/CD automation

@@ -6,6 +6,8 @@ from app.api.endpoints.attendance import router as attendance_router
 from app.api.endpoints.dashboard import router as dashboard_router
 from app.api.endpoints.departments import router as departments_router
 from app.api.endpoints.employees import router as employees_router
+from app.api.endpoints.leaves import router as leaves_router
+from app.api.endpoints.reports import router as reports_router
 from app.core.config import get_settings
 
 
@@ -53,6 +55,16 @@ app.include_router(
     dashboard_router,
     prefix=f"{settings.api_v1_prefix}/dashboard",
     tags=["Dashboard"],
+)
+app.include_router(
+    leaves_router,
+    prefix=f"{settings.api_v1_prefix}/leaves",
+    tags=["Leaves"],
+)
+app.include_router(
+    reports_router,
+    prefix=f"{settings.api_v1_prefix}/reports",
+    tags=["Reports"],
 )
 
 

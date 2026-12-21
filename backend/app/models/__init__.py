@@ -7,6 +7,7 @@ from app.models.employee import (
     Gender,
 )
 from app.models.user import User, UserRole
+from app.models.leave import LeaveRequest, LeaveStatus, LeaveType
 
 __all__ = [
     "Department",
@@ -17,4 +18,7 @@ __all__ = [
     "Gender",
     "User",
     "UserRole",
+    "LeaveRequest",
+    "LeaveStatus",
+    "LeaveType",
 ]

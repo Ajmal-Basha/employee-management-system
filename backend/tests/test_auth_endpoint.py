@@ -134,3 +134,47 @@ def test_logout_rejects_a_missing_token() -> None:
     response = client.post("/api/auth/logout")
 
     assert response.status_code == 401
+
+
+def test_authenticated_user_can_update_profile() -> None:
+    login_response = client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "StrongPassword123!"},
+    )
+    token = login_response.json()["access_token"]
+
+    response = client.put(
+        "/api/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+        json={"email": "new-admin@example.com", "full_name": "Updated Admin"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["email"] == "new-admin@example.com"
+    assert response.json()["full_name"] == "Updated Admin"
+
+
+def test_authenticated_user_can_change_password() -> None:
+    login_response = client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "StrongPassword123!"},
+    )
+    token = login_response.json()["access_token"]
+
+    response = client.post(
+        "/api/auth/me/password",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "current_password": "StrongPassword123!",
+            "new_password": "NewStrongPassword123!",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {"message": "Password changed successfully"}
+
+    login_response = client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "NewStrongPassword123!"},
+    )
+    assert login_response.status_code == 200

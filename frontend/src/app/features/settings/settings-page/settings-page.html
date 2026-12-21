@@ -1,4 +1,69 @@
 <section class="page-container">
-  <h1>Settings</h1>
-  <p class="text-secondary">Application settings are planned for a later phase.</p>
+  <div class="mb-4">
+    <h1 class="h3 mb-1">Settings</h1>
+    <p class="text-secondary mb-0">Manage your account profile and security preferences.</p>
+  </div>
+
+  @if (successMessage()) {
+    <div class="alert alert-success d-flex justify-content-between">
+      <span>{{ successMessage() }}</span>
+      <button class="btn-close" type="button" (click)="dismissMessages()"></button>
+    </div>
+  }
+  @if (errorMessage()) {
+    <div class="alert alert-danger d-flex justify-content-between">
+      <span>{{ errorMessage() }}</span>
+      <button class="btn-close" type="button" (click)="dismissMessages()"></button>
+    </div>
+  }
+  @if (passwordError()) {
+    <div class="alert alert-danger d-flex justify-content-between">
+      <span>{{ passwordError() }}</span>
+      <button class="btn-close" type="button" (click)="dismissMessages()"></button>
+    </div>
+  }
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Account profile</h2>
+          <form (ngSubmit)="saveProfile()">
+            <div class="mb-3">
+              <label class="form-label" for="settingsName">Full name</label>
+              <input id="settingsName" class="form-control" type="text" name="fullName" [ngModel]="fullName()" (ngModelChange)="fullName.set($event)" required minlength="2" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="settingsEmail">Email address</label>
+              <input id="settingsEmail" class="form-control" type="email" name="email" [ngModel]="email()" (ngModelChange)="email.set($event)" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Save Profile</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Change password</h2>
+          <form (ngSubmit)="changePassword()">
+            <div class="mb-3">
+              <label class="form-label" for="currentPassword">Current password</label>
+              <input id="currentPassword" class="form-control" type="password" name="currentPassword" [ngModel]="currentPassword()" (ngModelChange)="currentPassword.set($event)" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="newPassword">New password</label>
+              <input id="newPassword" class="form-control" type="password" name="newPassword" [ngModel]="newPassword()" (ngModelChange)="newPassword.set($event)" required minlength="8" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="confirmPassword">Confirm new password</label>
+              <input id="confirmPassword" class="form-control" type="password" name="confirmPassword" [ngModel]="confirmPassword()" (ngModelChange)="confirmPassword.set($event)" required minlength="8" />
+            </div>
+            <button class="btn btn-primary" type="submit">Change Password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

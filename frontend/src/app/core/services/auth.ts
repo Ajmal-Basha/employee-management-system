@@ -5,6 +5,8 @@ import {
   AuthUser,
   LoginRequest,
   LoginResponse,
+  PasswordChangeRequest,
+  ProfileUpdateRequest,
 } from '../models/auth';
 
 @Service()
@@ -43,6 +45,22 @@ export class Auth {
 
   getAccessToken(): string | null {
     return localStorage.getItem(this.tokenKey);
+  }
+
+  updateProfile(request: ProfileUpdateRequest): Observable<AuthUser> {
+    return this.http.put<AuthUser>(`${this.apiUrl}/me`, request).pipe(
+      tap((user) => {
+        this.currentUser.set(user);
+        localStorage.setItem(this.userKey, JSON.stringify(user));
+      }),
+    );
+  }
+
+  changePassword(request: PasswordChangeRequest): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(
+      `${this.apiUrl}/me/password`,
+      request,
+    );
   }
 
   logout(): void {
