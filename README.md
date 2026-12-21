@@ -226,6 +226,37 @@ Open `http://localhost:4200`.
 The Angular application forwards `/api` requests to the FastAPI backend
 through `proxy.conf.json`.
 
+## Docker Deployment
+
+Create the Docker environment file and configure the database and administrator
+credentials:
+
+```powershell
+Copy-Item .env.docker.example .env
+```
+
+Docker Compose requires a real JWT secret and seed administrator credentials.
+Set `JWT_SECRET_KEY`, `SEED_ADMIN_EMAIL`, and `SEED_ADMIN_PASSWORD` in
+`backend/.env` before starting the stack.
+
+Start the application:
+
+```powershell
+docker compose up --build -d
+```
+
+The services are available at:
+
+- Application: `http://localhost`
+- API: `http://localhost:8000`
+- Health check: `http://localhost:8000/health`
+
+Stop the stack:
+
+```powershell
+docker compose down
+```
+
 ## API Endpoints
 
 ### Authentication
@@ -324,11 +355,11 @@ The main modules are implemented:
 - Live dashboard aggregation
 - Employee, attendance, and leave reports with CSV export
 - Account profile and password management
+- Docker deployment configuration
+- Docker Compose stack for frontend, backend, and MySQL
 
 The next planned work is:
 
-- Dashboard aggregation with live attendance and leave data
-- Production deployment
 - CI/CD automation
 
 ## Security

@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+.idea
+**/.venv
+**/node_modules
+**/dist
+**/.angular
+**/__pycache__
+**/.pytest_cache
+**/*.log
