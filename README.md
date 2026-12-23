@@ -46,7 +46,6 @@ and record their daily attendance.
 - Role-aware navigation and authenticated user information
 - Keyboard focus indicators and a skip-navigation link
 - Loading, empty, error, and validation states throughout the application
-- See [UI/UX audit report](UI_UX_AUDIT_REPORT.md) for implementation details
 
 ### Employee Management
 
