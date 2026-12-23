@@ -5,10 +5,7 @@
 }
 
 .details-card {
-  padding: 1.25rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  background: #fff;
+  padding: 1.5rem;
 }
 
 .details-header {
@@ -53,8 +50,9 @@
 
 .details-grid div {
   padding: 0.85rem;
-  border-radius: 9px;
-  background: #f8fafc;
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+  background: #fafbfc;
 }
 
 .details-grid dt {

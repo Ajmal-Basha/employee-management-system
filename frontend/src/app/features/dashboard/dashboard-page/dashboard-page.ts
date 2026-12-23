@@ -6,6 +6,7 @@ import {
   DepartmentStatistic,
 } from '../../../core/models/dashboard';
 import { Dashboard } from '../../../core/services/dashboard';
+import { Auth } from '../../../core/services/auth';
 import { AlertMessage } from '../../../shared/components/alert-message/alert-message';
 import {
   BarChart,
@@ -29,6 +30,17 @@ import { SummaryCard } from '../../../shared/components/summary-card/summary-car
 })
 export class DashboardPage implements OnInit {
   private readonly dashboard = inject(Dashboard);
+  private readonly auth = inject(Auth);
+  protected readonly greeting = computed(() => {
+    const fullName = this.auth.currentUser()?.full_name.trim();
+    const firstName = fullName?.split(/\s+/)[0];
+    return firstName ? `Welcome, ${firstName}` : 'Welcome to EMS';
+  });
+  protected readonly todayLabel = new Intl.DateTimeFormat('en', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date());
 
   protected readonly summary = signal<DashboardSummary | null>(null);
   protected readonly summaryLoading = signal(true);

@@ -5,9 +5,9 @@
 }
 
 .employee-form {
-  padding: 1.25rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid var(--ems-border);
+  border-radius: var(--ems-radius-lg);
   background: #fff;
 }
 

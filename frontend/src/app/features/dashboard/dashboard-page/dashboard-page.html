@@ -1,8 +1,14 @@
 <section class="page-container dashboard-page">
-  <app-page-header
-    title="Dashboard"
-    subtitle="Live employee, attendance, and department overview."
-  />
+  <div class="dashboard-title-row">
+    <app-page-header
+      [title]="greeting()"
+      subtitle="Here is the latest overview of your team."
+    />
+    <span class="dashboard-date">
+      <i class="bi bi-calendar3" aria-hidden="true"></i>
+      {{ todayLabel }}
+    </span>
+  </div>
 
   @if (summaryLoading()) {
     <app-loading-indicator label="Loading dashboard summary..." />
@@ -21,8 +27,34 @@
       <app-summary-card
         title="Total employees"
         [value]="summary.total_employees"
-        icon="bi-person-badge"
+        icon="bi-people"
         tone="primary"
+        [featured]="true"
+        link="/employees"
+      />
+      <app-summary-card
+        title="Departments"
+        [value]="summary.total_departments"
+        icon="bi-diagram-3"
+        tone="teal"
+        [featured]="true"
+        link="/departments"
+      />
+      <app-summary-card
+        title="Pending leave requests"
+        [value]="summary.pending_leave_requests"
+        icon="bi-calendar2-check"
+        tone="violet"
+        [featured]="true"
+        link="/leaves"
+      />
+      <app-summary-card
+        title="Present today"
+        [value]="summary.present_today"
+        icon="bi-calendar-check"
+        tone="sky"
+        [featured]="true"
+        link="/attendance"
       />
       <app-summary-card
         title="Active employees"
@@ -37,27 +69,9 @@
         tone="danger"
       />
       <app-summary-card
-        title="Departments"
-        [value]="summary.total_departments"
-        icon="bi-diagram-3"
-        tone="primary"
-      />
-      <app-summary-card
-        title="Present today"
-        [value]="summary.present_today"
-        icon="bi-calendar-check"
-        tone="success"
-      />
-      <app-summary-card
         title="Absent today"
         [value]="summary.absent_today"
         icon="bi-calendar-x"
-        tone="danger"
-      />
-      <app-summary-card
-        title="Pending leaves"
-        [value]="summary.pending_leave_requests"
-        icon="bi-calendar2-minus"
         tone="warning"
       />
     </section>

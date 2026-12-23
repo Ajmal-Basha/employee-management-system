@@ -3,9 +3,15 @@ import { FormsModule } from '@angular/forms';
 import { LeaveRequest, LeaveRequestCreate, LeaveStatus, LeaveType } from '../../../core/models/leave';
 import { LeaveService } from '../../../core/services/leave';
 import { Auth } from '../../../core/services/auth';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
+import {
+  FilterOption,
+  SearchFilterToolbar,
+} from '../../../shared/components/search-filter-toolbar/search-filter-toolbar';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, PageHeader, StatusBadge, SearchFilterToolbar],
   selector: 'app-leaves-page',
   styleUrl: './leaves-page.css',
   templateUrl: './leaves-page.html',
@@ -21,6 +27,13 @@ export class LeavesPage implements OnInit {
   protected readonly canManage = signal(false);
   protected readonly showForm = signal(false);
   protected readonly reviewNotes = signal('');
+  protected readonly statusFilter = signal<LeaveStatus | ''>('');
+  protected readonly statusOptions: readonly FilterOption[] = [
+    { value: 'pending', label: 'Pending' },
+    { value: 'approved', label: 'Approved' },
+    { value: 'rejected', label: 'Rejected' },
+    { value: 'cancelled', label: 'Cancelled' },
+  ];
 
   protected readonly form: LeaveRequestCreate = {
     leave_type: 'casual',
@@ -41,8 +54,20 @@ export class LeavesPage implements OnInit {
     this.loading.set(true);
     this.errorMessage.set('');
     const observable = this.canManage()
-      ? this.leaveService.list({ page: 1, page_size: 100 })
-      : this.leaveService.listMy({ page: 1, page_size: 100 });
+      ? this.leaveService.list({
+          page: 1,
+          page_size: 100,
+          ...(this.statusFilter()
+            ? { leave_status: this.statusFilter() as LeaveStatus }
+            : {}),
+        })
+      : this.leaveService.listMy({
+          page: 1,
+          page_size: 100,
+          ...(this.statusFilter()
+            ? { leave_status: this.statusFilter() as LeaveStatus }
+            : {}),
+        });
     observable.subscribe({
       next: (response) => {
         this.requests.set(response.items);
@@ -104,7 +129,14 @@ export class LeavesPage implements OnInit {
     this.form.leave_type = value;
   }
 
-  protected setStatus(value: LeaveStatus): void {}
+  protected setStatus(value: LeaveStatus | ''): void {
+    this.statusFilter.set(value);
+    this.load();
+  }
+
+  protected handleStatusFilter(value: string): void {
+    this.setStatus(value ? value as LeaveStatus : '');
+  }
 
   protected dismissError(): void {
     this.errorMessage.set('');

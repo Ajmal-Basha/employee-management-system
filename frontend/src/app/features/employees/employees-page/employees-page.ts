@@ -21,6 +21,8 @@ import {
   FilterOption,
   SearchFilterToolbar,
 } from '../../../shared/components/search-filter-toolbar/search-filter-toolbar';
+import { DepartmentService } from '../../../core/services/department';
+import { Department } from '../../../core/models/department';
 
 @Component({
   imports: [
@@ -38,6 +40,7 @@ import {
 export class EmployeesPage implements OnInit {
   private readonly employeeService = inject(EmployeeService);
   private readonly router = inject(Router);
+  private readonly departmentService = inject(DepartmentService);
 
   protected readonly pageSize = 10;
   protected readonly filterOptions: readonly FilterOption[] = [
@@ -62,6 +65,8 @@ export class EmployeesPage implements OnInit {
   protected readonly loading = signal(true);
   protected readonly errorMessage = signal('');
   protected readonly noticeMessage = signal('');
+  protected readonly departments = signal<readonly Department[]>([]);
+  protected readonly departmentFilter = signal<number | ''>('');
 
   protected readonly employeeRows = computed<readonly TableRow[]>(() =>
     this.employees().map((employee) => ({
@@ -76,6 +81,16 @@ export class EmployeesPage implements OnInit {
 
   ngOnInit(): void {
     this.loadEmployees();
+    this.loadDepartments();
+  }
+
+  private loadDepartments(): void {
+    this.departmentService
+      .list({ page: 1, page_size: 100 })
+      .subscribe({
+        next: (response) => this.departments.set(response.items),
+        error: () => this.departments.set([]),
+      });
   }
 
   protected loadEmployees(): void {
@@ -93,6 +108,10 @@ export class EmployeesPage implements OnInit {
 
     if (this.filterValue()) {
       params.status = this.filterValue() as EmployeeStatus;
+    }
+
+    if (this.departmentFilter()) {
+      params.department_id = Number(this.departmentFilter());
     }
 
     if (this.sortKey() && this.sortDirection()) {
@@ -132,6 +151,7 @@ export class EmployeesPage implements OnInit {
   protected clearFilters(): void {
     this.searchQuery.set('');
     this.filterValue.set('');
+    this.departmentFilter.set('');
     this.currentPage.set(1);
     this.loadEmployees();
   }
@@ -145,6 +165,12 @@ export class EmployeesPage implements OnInit {
 
   protected handlePageChange(page: number): void {
     this.currentPage.set(page);
+    this.loadEmployees();
+  }
+
+  protected handleDepartmentFilter(value: string): void {
+    this.departmentFilter.set(value ? Number(value) : '');
+    this.currentPage.set(1);
     this.loadEmployees();
   }
 

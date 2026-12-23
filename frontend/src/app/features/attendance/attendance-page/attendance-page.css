@@ -1,0 +1,117 @@
+.attendance-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.attendance-card {
+  border: 1px solid var(--ems-border);
+  border-radius: var(--ems-radius-lg);
+  background: #fff;
+  box-shadow: var(--ems-shadow-sm);
+  padding: 1.25rem;
+}
+
+.attendance-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.attendance-card-header h2,
+.leave-card-header h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+}
+
+.section-eyebrow {
+  color: var(--ems-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.attendance-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.attendance-stat {
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.attendance-stat span {
+  color: var(--ems-muted);
+  font-size: 0.78rem;
+}
+
+.attendance-stat strong {
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+}
+
+.attendance-action {
+  min-width: 130px;
+}
+
+.records-header {
+  align-items: flex-end;
+}
+
+.date-filter {
+  width: 180px;
+}
+
+.employee-filter {
+  width: 180px;
+}
+
+.attendance-loading,
+.loading-message {
+  margin: 0;
+  color: var(--ems-muted);
+}
+
+.table-secondary-text {
+  display: block;
+  color: var(--ems-muted);
+  font-size: 0.78rem;
+}
+
+.table-empty {
+  padding: 2.5rem 1rem !important;
+  text-align: center;
+  color: var(--ems-muted);
+}
+
+@media (max-width: 767.98px) {
+  .attendance-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-action,
+  .date-filter {
+    width: 100%;
+  }
+
+  .records-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .employee-filter {
+    width: 100%;
+  }
+}

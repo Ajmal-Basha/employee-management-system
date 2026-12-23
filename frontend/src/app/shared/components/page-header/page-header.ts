@@ -11,6 +11,7 @@ export class PageHeader {
   readonly subtitle = input('');
   readonly actionLabel = input('');
   readonly actionIcon = input('bi-plus-lg');
+  readonly actionDisabled = input(false);
   readonly action = output<void>();
 
   protected handleAction(): void {

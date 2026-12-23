@@ -1,9 +1,10 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, PageHeader],
   selector: 'app-settings-page',
   styleUrl: './settings-page.css',
   templateUrl: './settings-page.html',

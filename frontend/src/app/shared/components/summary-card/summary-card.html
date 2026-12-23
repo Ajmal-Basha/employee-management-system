@@ -1,9 +1,19 @@
-<article class="summary-card" [class]="'tone-' + tone()">
+<article
+  class="summary-card"
+  [class]="'summary-card tone-' + tone()"
+  [class.featured]="featured()"
+  [class.has-link]="link()"
+>
   <span class="summary-icon" aria-hidden="true">
     <i class="bi" [class]="icon()"></i>
   </span>
-  <div>
+  <div class="summary-content">
     <span class="summary-label">{{ title() }}</span>
     <strong>{{ value() }}</strong>
   </div>
+  @if (link()) {
+    <a class="summary-link" [routerLink]="link()" [attr.aria-label]="'View ' + title()">
+      View list <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  }
 </article>

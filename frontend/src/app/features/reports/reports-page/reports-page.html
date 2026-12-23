@@ -1,13 +1,12 @@
-<section class="page-container">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-      <h1 class="h3 mb-1">Reports</h1>
-      <p class="text-secondary mb-0">View and export employee, attendance, and leave reports.</p>
-    </div>
-    <button class="btn btn-outline-primary" type="button" (click)="exportCsv()" [disabled]="loading()">
-      <i class="bi bi-download me-1"></i> Export CSV
-    </button>
-  </div>
+<section class="page-container reports-page">
+  <app-page-header
+    title="Reports"
+    subtitle="View and export employee, attendance, and leave reports."
+    actionLabel="Export CSV"
+    actionIcon="bi-download"
+    [actionDisabled]="loading()"
+    (action)="exportCsv()"
+  />
 
   @if (errorMessage()) {
     <div class="alert alert-danger d-flex justify-content-between">
@@ -16,74 +15,68 @@
     </div>
   }
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-body">
-      <div class="d-flex flex-wrap gap-2 mb-3">
-        <button class="btn" [class.btn-primary]="activeReport() === 'employees'" [class.btn-outline-primary]="activeReport() !== 'employees'" type="button" (click)="selectReport('employees')">Employees</button>
-        <button class="btn" [class.btn-primary]="activeReport() === 'attendance'" [class.btn-outline-primary]="activeReport() !== 'attendance'" type="button" (click)="selectReport('attendance')">Attendance</button>
-        <button class="btn" [class.btn-primary]="activeReport() === 'leaves'" [class.btn-outline-primary]="activeReport() !== 'leaves'" type="button" (click)="selectReport('leaves')">Leaves</button>
+  <section class="report-controls">
+    <div class="report-tabs" role="tablist" aria-label="Report type">
+      <button [class.active]="activeReport() === 'employees'" type="button" (click)="selectReport('employees')"><i class="bi bi-person-badge"></i> Employees</button>
+      <button [class.active]="activeReport() === 'attendance'" type="button" (click)="selectReport('attendance')"><i class="bi bi-calendar-check"></i> Attendance</button>
+      <button [class.active]="activeReport() === 'leaves'" type="button" (click)="selectReport('leaves')"><i class="bi bi-calendar2-minus"></i> Leaves</button>
+    </div>
+
+    @if (activeReport() !== 'employees') {
+      <div class="report-filters">
+        <div>
+          <label class="form-label" for="reportStart">Start date</label>
+          <input id="reportStart" class="form-control" type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)" />
+        </div>
+        <div>
+          <label class="form-label" for="reportEnd">End date</label>
+          <input id="reportEnd" class="form-control" type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" />
+        </div>
+        @if (activeReport() === 'attendance') {
+          <div>
+            <label class="form-label" for="reportEmployee">Employee ID</label>
+            <input id="reportEmployee" class="form-control" type="number" min="1" [ngModel]="employeeId()" (ngModelChange)="employeeId.set($event || undefined)" />
+          </div>
+        }
+        <button class="btn btn-primary" type="button" (click)="activeReport() === 'attendance' ? loadAttendance() : loadLeaves()">Apply</button>
       </div>
+    }
+  </section>
 
-      @if (activeReport() !== 'employees') {
-        <div class="row g-3 align-items-end">
-          <div class="col-md-3">
-            <label class="form-label" for="reportStart">Start date</label>
-            <input id="reportStart" class="form-control" type="date" [ngModel]="startDate()" (ngModelChange)="startDate.set($event)" />
-          </div>
-          <div class="col-md-3">
-            <label class="form-label" for="reportEnd">End date</label>
-            <input id="reportEnd" class="form-control" type="date" [ngModel]="endDate()" (ngModelChange)="endDate.set($event)" />
-          </div>
-          @if (activeReport() === 'attendance') {
-            <div class="col-md-3">
-              <label class="form-label" for="reportEmployee">Employee ID</label>
-              <input id="reportEmployee" class="form-control" type="number" min="1" [ngModel]="employeeId()" (ngModelChange)="employeeId.set($event || undefined)" />
-            </div>
-          }
-          <div class="col-md-2">
-            <button class="btn btn-primary w-100" type="button" (click)="activeReport() === 'attendance' ? loadAttendance() : loadLeaves()">Apply</button>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-
-  <div class="card shadow-sm">
-    <div class="card-body">
-      @if (loading()) {
-        <p class="text-secondary mb-0">Loading report...</p>
-      } @else {
-        <div class="table-responsive">
-          @if (activeReport() === 'employees') {
-            <table class="table table-hover align-middle mb-0">
-              <thead><tr><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th></tr></thead>
-              <tbody>
-                @for (row of employees(); track row.employee_id) {
-                  <tr><td>{{ row.employee_id }}</td><td>{{ row.name }}</td><td>{{ row.email }}</td><td>{{ row.department }}</td><td>{{ row.designation }}</td><td class="text-capitalize">{{ row.status }}</td></tr>
-                } @empty { <tr><td colspan="6" class="text-center text-secondary py-4">No employee records found.</td></tr> }
-              </tbody>
-            </table>
-          } @else if (activeReport() === 'attendance') {
-            <table class="table table-hover align-middle mb-0">
-              <thead><tr><th>Date</th><th>Employee</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Worked</th></tr></thead>
-              <tbody>
-                @for (row of attendance(); track row.attendance_date + '-' + row.employee_id) {
-                  <tr><td>{{ row.attendance_date }}</td><td>{{ row.employee_name }} <small class="text-secondary">({{ row.employee_id }})</small></td><td>{{ row.check_in ?? '-' }}</td><td>{{ row.check_out ?? '-' }}</td><td class="text-capitalize">{{ row.status }}</td><td>{{ row.total_minutes }}m</td></tr>
-                } @empty { <tr><td colspan="6" class="text-center text-secondary py-4">No attendance records found.</td></tr> }
-              </tbody>
-            </table>
-          } @else {
-            <table class="table table-hover align-middle mb-0">
-              <thead><tr><th>Employee</th><th>Type</th><th>Start</th><th>End</th><th>Days</th><th>Status</th></tr></thead>
-              <tbody>
-                @for (row of leaves(); track row.employee_id + '-' + row.start_date + '-' + row.end_date) {
-                  <tr><td>{{ row.employee_name }} <small class="text-secondary">({{ row.employee_id }})</small></td><td class="text-capitalize">{{ row.leave_type }}</td><td>{{ row.start_date }}</td><td>{{ row.end_date }}</td><td>{{ row.total_days }}</td><td class="text-capitalize">{{ row.status }}</td></tr>
-                } @empty { <tr><td colspan="6" class="text-center text-secondary py-4">No leave records found.</td></tr> }
-              </tbody>
-            </table>
-          }
-        </div>
-      }
-    </div>
-  </div>
+  <section class="report-card">
+    @if (loading()) {
+      <p class="loading-message">Loading report...</p>
+    } @else {
+      <div class="table-responsive">
+        @if (activeReport() === 'employees') {
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th></tr></thead>
+            <tbody>
+              @for (row of employees(); track row.employee_id) {
+                <tr><td>{{ row.employee_id }}</td><td><strong>{{ row.name }}</strong></td><td>{{ row.email }}</td><td>{{ row.department }}</td><td>{{ row.designation }}</td><td><app-status-badge [status]="row.status" /></td></tr>
+              } @empty { <tr><td colspan="6" class="table-empty">No employee records found.</td></tr> }
+            </tbody>
+          </table>
+        } @else if (activeReport() === 'attendance') {
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Date</th><th>Employee</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Worked</th></tr></thead>
+            <tbody>
+              @for (row of attendance(); track row.attendance_date + '-' + row.employee_id) {
+                <tr><td>{{ row.attendance_date }}</td><td><strong>{{ row.employee_name }}</strong> <small class="table-secondary-text">({{ row.employee_id }})</small></td><td>{{ row.check_in ?? '-' }}</td><td>{{ row.check_out ?? '-' }}</td><td><app-status-badge [status]="row.status" /></td><td>{{ row.total_minutes }}m</td></tr>
+              } @empty { <tr><td colspan="6" class="table-empty">No attendance records found.</td></tr> }
+            </tbody>
+          </table>
+        } @else {
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Employee</th><th>Type</th><th>Start</th><th>End</th><th>Days</th><th>Status</th></tr></thead>
+            <tbody>
+              @for (row of leaves(); track row.employee_id + '-' + row.start_date + '-' + row.end_date) {
+                <tr><td><strong>{{ row.employee_name }}</strong> <small class="table-secondary-text">({{ row.employee_id }})</small></td><td class="text-capitalize">{{ row.leave_type }}</td><td>{{ row.start_date }}</td><td>{{ row.end_date }}</td><td>{{ row.total_days }}</td><td><app-status-badge [status]="row.status" /></td></tr>
+              } @empty { <tr><td colspan="6" class="table-empty">No leave records found.</td></tr> }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+  </section>
 </section>

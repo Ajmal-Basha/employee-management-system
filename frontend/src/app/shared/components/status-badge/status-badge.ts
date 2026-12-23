@@ -23,7 +23,10 @@ export class StatusBadge {
       case 'rejected':
       case 'absent':
         return 'status-danger';
+      case 'late':
+      case 'pending':
       case 'half day':
+      case 'half_day':
       case 'on leave':
       case 'cancelled':
         return 'status-warning';

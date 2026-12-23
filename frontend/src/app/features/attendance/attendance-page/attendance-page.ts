@@ -3,9 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { Attendance } from '../../../core/models/attendance';
 import { AttendanceService } from '../../../core/services/attendance';
 import { Auth } from '../../../core/services/auth';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, PageHeader, StatusBadge],
   selector: 'app-attendance-page',
   styleUrl: './attendance-page.css',
   templateUrl: './attendance-page.html',
@@ -22,6 +24,7 @@ export class AttendancePage implements OnInit {
   protected readonly selectedDate = signal(
     new Date().toISOString().slice(0, 10),
   );
+  protected readonly employeeFilter = signal<number | undefined>(undefined);
 
   protected readonly canManage = signal(false);
 
@@ -57,6 +60,9 @@ export class AttendancePage implements OnInit {
     this.attendanceService
       .list({
         attendance_date: this.selectedDate(),
+        ...(this.employeeFilter()
+          ? { employee_id: this.employeeFilter() }
+          : {}),
         page: 1,
         page_size: 100,
       })
@@ -96,6 +102,11 @@ export class AttendancePage implements OnInit {
     const hours = Math.floor(minutes / 60);
     const remaining = minutes % 60;
     return `${hours}h ${remaining}m`;
+  }
+
+  protected handleEmployeeFilter(value: string): void {
+    this.employeeFilter.set(value ? Number(value) : undefined);
+    this.loadRecords();
   }
 
   protected dismissError(): void {

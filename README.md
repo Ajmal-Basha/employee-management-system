@@ -37,6 +37,16 @@ and record their daily attendance.
 - Attendance statistics
 - Department distribution
 - Responsive summary cards and data states
+- Personalized greeting and quick links to key HR modules
+
+### User Interface and Accessibility
+
+- Consistent enterprise-style design across the application modules
+- Responsive navigation, page layouts, forms, tables, and dashboard charts
+- Role-aware navigation and authenticated user information
+- Keyboard focus indicators and a skip-navigation link
+- Loading, empty, error, and validation states throughout the application
+- See [UI/UX audit report](UI_UX_AUDIT_REPORT.md) for implementation details
 
 ### Employee Management
 
@@ -317,7 +327,7 @@ Angular build.
 
 Current status:
 
-- Backend: 56 tests passing
+- Backend: 63 tests passing
 - Frontend: 91 tests passing
 - Angular production build: successful
 

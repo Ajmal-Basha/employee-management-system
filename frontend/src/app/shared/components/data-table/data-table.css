@@ -3,8 +3,8 @@
 }
 
 .table-responsive {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  border: 1px solid var(--ems-border);
+  border-radius: var(--ems-radius-md);
   background: #fff;
   overflow: hidden;
 }
@@ -44,7 +44,9 @@
 }
 
 .table td {
-  padding: 0.85rem 1rem;
+  padding: 0.95rem 1rem;
+  border-bottom-color: #edf0f4;
+  color: #344054;
 }
 
 .table tbody tr {

@@ -10,3 +10,15 @@ app-pagination,
 app-loading-indicator {
   display: block;
 }
+
+.department-filter {
+  max-width: 260px;
+  margin-top: -0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .department-filter {
+    max-width: none;
+    margin-top: 0;
+  }
+}

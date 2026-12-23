@@ -2,9 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ReportService } from '../../../core/services/report';
 import { AttendanceReportRow, EmployeeReportRow, LeaveReportRow } from '../../../core/models/report';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, PageHeader, StatusBadge],
   selector: 'app-reports-page',
   styleUrl: './reports-page.css',
   templateUrl: './reports-page.html',

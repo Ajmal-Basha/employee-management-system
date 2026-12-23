@@ -22,6 +22,7 @@ export class LoginPage {
 
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly showPassword = signal(false);
 
   protected readonly loginForm = new FormGroup({
     email: new FormControl('', {
@@ -56,5 +57,9 @@ export class LoginPage {
         );
       },
     });
+  }
+
+  protected togglePasswordVisibility(): void {
+    this.showPassword.update((visible) => !visible);
   }
 }

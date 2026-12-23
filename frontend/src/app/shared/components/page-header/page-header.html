@@ -7,7 +7,12 @@
   </div>
 
   @if (actionLabel()) {
-    <button class="btn btn-primary" type="button" (click)="handleAction()">
+    <button
+      class="btn btn-primary"
+      type="button"
+      [disabled]="actionDisabled()"
+      (click)="handleAction()"
+    >
       <i class="bi" [class]="actionIcon()"></i>
       <span>{{ actionLabel() }}</span>
     </button>

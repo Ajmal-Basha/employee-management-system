@@ -40,7 +40,13 @@
             (keydown.enter)="selectRow(row)"
           >
             @for (column of columns(); track column.key) {
-              <td>{{ getCellValue(row, column) }}</td>
+              <td>
+                @if (column.key === 'status') {
+                  <app-status-badge [status]="getCellValue(row, column)" />
+                } @else {
+                  {{ getCellValue(row, column) }}
+                }
+              </td>
             }
           </tr>
         }

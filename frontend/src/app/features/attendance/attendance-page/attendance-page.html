@@ -1,10 +1,8 @@
-<section class="page-container">
-  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <div>
-      <h1 class="h3 mb-1">Attendance</h1>
-      <p class="text-secondary mb-0">Record and review daily attendance.</p>
-    </div>
-  </div>
+<section class="page-container attendance-page">
+  <app-page-header
+    title="Attendance"
+    subtitle="Record and review daily attendance."
+  />
 
   @if (noticeMessage()) {
     <div class="alert alert-success d-flex justify-content-between">
@@ -20,79 +18,110 @@
     </div>
   }
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-body">
-      <h2 class="h5">Today's attendance</h2>
+  <section class="attendance-card">
+    <div class="attendance-card-header">
+      <div>
+        <span class="section-eyebrow">Daily record</span>
+        <h2>Today's attendance</h2>
+      </div>
+      @if (todayRecord(); as record) {
+        <app-status-badge [status]="record.status" />
+      }
+    </div>
       @if (loading()) {
-        <p class="text-secondary mb-0">Loading...</p>
+        <p class="attendance-loading">Loading attendance...</p>
       } @else {
         @if (todayRecord(); as record) {
-          <div class="d-flex flex-wrap gap-4 align-items-center">
-            <div><small class="text-secondary d-block">Status</small><strong>{{ record.status }}</strong></div>
-            <div><small class="text-secondary d-block">Check-in</small><strong>{{ record.check_in ?? '-' }}</strong></div>
-            <div><small class="text-secondary d-block">Check-out</small><strong>{{ record.check_out ?? '-' }}</strong></div>
-            <div><small class="text-secondary d-block">Worked</small><strong>{{ formatMinutes(record.total_minutes) }}</strong></div>
+          <div class="attendance-overview">
+            <div class="attendance-stat">
+              <span>Check-in</span>
+              <strong>{{ record.check_in ?? '-' }}</strong>
+            </div>
+            <div class="attendance-stat">
+              <span>Check-out</span>
+              <strong>{{ record.check_out ?? '-' }}</strong>
+            </div>
+            <div class="attendance-stat">
+              <span>Worked</span>
+              <strong>{{ formatMinutes(record.total_minutes) }}</strong>
+            </div>
             @if (!record.check_out) {
-              <button class="btn btn-primary ms-md-auto" type="button" (click)="checkOut()">Check out</button>
+              <button class="btn btn-primary attendance-action" type="button" (click)="checkOut()">
+                <i class="bi bi-box-arrow-right"></i> Check out
+              </button>
             }
           </div>
         } @else {
-          <button class="btn btn-primary" type="button" (click)="checkIn()">Check in</button>
+          <button class="btn btn-primary attendance-action" type="button" (click)="checkIn()">
+            <i class="bi bi-box-arrow-in-right"></i> Check in
+          </button>
         }
       }
-    </div>
-  </div>
+  </section>
 
   @if (canManage()) {
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-end mb-3">
-          <div>
-            <h2 class="h5 mb-0">Attendance records</h2>
-          </div>
-          <div>
-            <label class="form-label" for="attendanceDate">Date</label>
-            <input
-              id="attendanceDate"
-              class="form-control"
-              type="date"
-              [ngModel]="selectedDate()"
-              (ngModelChange)="selectedDate.set($event); loadRecords()"
-            />
-          </div>
+    <section class="attendance-card">
+      <div class="attendance-card-header records-header">
+        <div>
+          <span class="section-eyebrow">Management</span>
+          <h2>Attendance records</h2>
         </div>
-
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead>
-              <tr>
-                <th>Employee</th>
-                <th>Date</th>
-                <th>Check-in</th>
-                <th>Check-out</th>
-                <th>Status</th>
-                <th>Worked</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (record of records(); track record.id) {
-                <tr>
-                  <td>{{ record.employee_name }} <small class="text-secondary">({{ record.employee_code }})</small></td>
-                  <td>{{ record.attendance_date }}</td>
-                  <td>{{ record.check_in ?? '-' }}</td>
-                  <td>{{ record.check_out ?? '-' }}</td>
-                  <td>{{ record.status }}</td>
-                  <td>{{ formatMinutes(record.total_minutes) }}</td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="6" class="text-center text-secondary py-4">No attendance records found.</td>
-                </tr>
-              }
-            </tbody>
-          </table>
+        <div class="date-filter">
+          <label class="form-label" for="attendanceDate">Date</label>
+          <input
+            id="attendanceDate"
+            class="form-control"
+            type="date"
+            [ngModel]="selectedDate()"
+            (ngModelChange)="selectedDate.set($event); loadRecords()"
+          />
+        </div>
+        <div class="employee-filter">
+          <label class="form-label" for="attendanceEmployee">Employee ID</label>
+          <input
+            id="attendanceEmployee"
+            class="form-control"
+            type="number"
+            min="1"
+            [ngModel]="employeeFilter()"
+            (ngModelChange)="handleEmployeeFilter($event || '')"
+          />
         </div>
       </div>
-    </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Date</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Status</th>
+              <th>Worked</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (record of records(); track record.id) {
+              <tr>
+                <td>
+                  <strong>{{ record.employee_name }}</strong>
+                  <small class="table-secondary-text">({{ record.employee_code }})</small>
+                </td>
+                <td>{{ record.attendance_date }}</td>
+                <td>{{ record.check_in ?? '-' }}</td>
+                <td>{{ record.check_out ?? '-' }}</td>
+                <td><app-status-badge [status]="record.status" /></td>
+                <td>{{ formatMinutes(record.total_minutes) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="table-empty">No attendance records found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
   }
 </section>

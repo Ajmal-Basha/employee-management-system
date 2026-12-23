@@ -1,5 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { EmptyState } from '../empty-state/empty-state';
+import { StatusBadge } from '../status-badge/status-badge';
 
 export interface TableColumn {
   key: string;
@@ -16,7 +17,7 @@ export interface SortChange {
 }
 
 @Component({
-  imports: [EmptyState],
+  imports: [EmptyState, StatusBadge],
   selector: 'app-data-table',
   styleUrl: './data-table.css',
   templateUrl: './data-table.html',

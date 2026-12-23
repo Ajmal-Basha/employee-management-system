@@ -39,6 +39,21 @@
     (cleared)="clearFilters()"
   />
 
+  <div class="department-filter">
+    <label class="visually-hidden" for="departmentFilter">Department</label>
+    <select
+      id="departmentFilter"
+      class="form-select"
+      [value]="departmentFilter()"
+      (change)="handleDepartmentFilter($any($event.target).value)"
+    >
+      <option value="">All departments</option>
+      @for (department of departments(); track department.id) {
+        <option [value]="department.id">{{ department.name }}</option>
+      }
+    </select>
+  </div>
+
   @if (loading()) {
     <app-loading-indicator label="Loading employees..." />
   } @else {

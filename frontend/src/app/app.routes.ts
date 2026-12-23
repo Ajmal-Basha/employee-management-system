@@ -25,6 +25,8 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
+        canActivate: [roleGuard],
+        data: { roles: ['admin', 'hr'], fallbackRoute: '/attendance' },
         loadComponent: () =>
           import(
             './features/dashboard/dashboard-page/dashboard-page'

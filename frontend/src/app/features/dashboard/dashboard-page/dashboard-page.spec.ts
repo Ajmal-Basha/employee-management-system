@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { provideRouter } from '@angular/router';
 import { Dashboard } from '../../../core/services/dashboard';
+import { Auth } from '../../../core/services/auth';
 import { DashboardPage } from './dashboard-page';
 
 describe('DashboardPage', () => {
@@ -11,6 +13,11 @@ describe('DashboardPage', () => {
     await TestBed.configureTestingModule({
       imports: [DashboardPage],
       providers: [
+        provideRouter([]),
+        {
+          provide: Auth,
+          useValue: { currentUser: () => ({ full_name: 'Sample Admin' }) },
+        },
         {
           provide: Dashboard,
           useValue: {

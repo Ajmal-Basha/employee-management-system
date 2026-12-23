@@ -22,5 +22,9 @@ export const roleGuard: CanActivateFn = (route, state) => {
     return true;
   }
 
-  return router.createUrlTree(['/dashboard']);
+  const fallbackRoute =
+    typeof route.data['fallbackRoute'] === 'string'
+      ? route.data['fallbackRoute']
+      : '/dashboard';
+  return router.createUrlTree([fallbackRoute]);
 };
