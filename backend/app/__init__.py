@@ -1,1 +1,1 @@
-"""Employee Management System backend package."""
+"""WorkHive Employee Management System backend package."""

@@ -34,7 +34,9 @@ export class DashboardPage implements OnInit {
   protected readonly greeting = computed(() => {
     const fullName = this.auth.currentUser()?.full_name.trim();
     const firstName = fullName?.split(/\s+/)[0];
-    return firstName ? `Welcome, ${firstName}` : 'Welcome to EMS';
+    return firstName
+      ? `Welcome to WorkHive, ${firstName}`
+      : 'Welcome to WorkHive';
   });
   protected readonly todayLabel = new Intl.DateTimeFormat('en', {
     month: 'long',

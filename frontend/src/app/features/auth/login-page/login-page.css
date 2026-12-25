@@ -16,16 +16,12 @@
   color: #fff;
 }
 
-.brand-mark {
-  display: grid;
-  width: 64px;
-  height: 64px;
+.login-logo {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
   margin-bottom: 1.5rem;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  background: var(--ems-primary);
-  font-size: 2rem;
+  border-radius: 12px;
 }
 
 .login-brand-panel h2 {
@@ -56,14 +52,10 @@
 
 .mobile-brand {
   display: none;
-  width: 48px;
-  height: 48px;
+  width: min(100%, 220px);
+  height: auto;
   margin-bottom: 1.25rem;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--ems-primary);
-  color: #fff;
-  font-size: 1.35rem;
+  border-radius: 8px;
 }
 
 .login-eyebrow {
@@ -130,7 +122,7 @@
   }
 
   .mobile-brand {
-    display: grid;
+    display: block;
   }
 }
 

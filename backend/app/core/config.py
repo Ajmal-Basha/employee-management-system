@@ -12,7 +12,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
-    app_name: str = "Employee Management System"
+    app_name: str = "WorkHive – Employee Management System"
     environment: str = "development"
     debug: bool = True
     api_v1_prefix: str = "/api"
@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     seed_admin_email: EmailStr | None = None
     seed_admin_password: str | None = None
     seed_admin_full_name: str = "System Administrator"
+    dev_seed_password: str | None = None
 
     cors_origins: str = "http://localhost:4200"
 

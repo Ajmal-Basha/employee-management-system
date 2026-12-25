@@ -107,7 +107,7 @@
 }
 
 .tone-primary {
-  --tone-strong: #ca6e16;
+  --tone-strong: #1d4ed8;
 }
 
 .tone-success {
@@ -139,7 +139,7 @@
 }
 
 .featured.tone-primary {
-  background: #b45309;
+  background: #1d4ed8;
 }
 
 .featured.tone-success,

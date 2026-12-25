@@ -30,4 +30,12 @@ describe('AdminLayout', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should display the WorkHive logo in the navigation', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.brand-logo')?.getAttribute('src')).toBe(
+      '/workhive-logo.png',
+    );
+  });
 });

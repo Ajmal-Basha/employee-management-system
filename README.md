@@ -1,8 +1,8 @@
-# Employee Management System
+# WorkHive – Employee Management System
 
-I built this full-stack Employee Management System to manage employees,
-departments, authentication, dashboards, employee profiles, and attendance
-from one application.
+WorkHive is a full-stack Employee Management System for managing employees,
+departments, authentication, dashboards, employee profiles, attendance, and
+leave requests from one application.
 
 The project uses Angular for the frontend and FastAPI for the backend. MySQL
 is used for persistent data, with SQLAlchemy and Alembic managing the database
@@ -38,6 +38,16 @@ and record their daily attendance.
 - Department distribution
 - Responsive summary cards and data states
 - Personalized greeting and quick links to key HR modules
+- WorkHive-branded dashboard and navigation
+
+### Development Sample Data
+
+- Two Admin accounts, four HR accounts, and 25 linked Employee accounts
+- Six departments with department heads and reporting relationships
+- At least 300 attendance records and 40 leave requests with varied statuses
+- Idempotent, transactional development seeding with bcrypt password hashes
+- Development account email patterns and password setup are documented in
+  [backend/DEV_CREDENTIALS.example.md](backend/DEV_CREDENTIALS.example.md)
 
 ### User Interface and Accessibility
 
@@ -46,6 +56,12 @@ and record their daily attendance.
 - Role-aware navigation and authenticated user information
 - Keyboard focus indicators and a skip-navigation link
 - Loading, empty, error, and validation states throughout the application
+
+### Project Reports
+
+- [WorkHive branding report](WORKHIVE_BRANDING_REPORT.md)
+- [Database seed report](DATABASE_SEED_REPORT.md)
+- [Development database reset preparation](DATABASE_RESET_PREPARATION.md)
 
 ### Employee Management
 
@@ -145,6 +161,9 @@ Employee_Management_System/
 │   ├── tests/
 │   ├── .env.example
 │   └── requirements.txt
+├── DATABASE_RESET_PREPARATION.md
+├── WORKHIVE_BRANDING_REPORT.md
+├── DATABASE_SEED_REPORT.md
 └── README.md
 ```
 
@@ -191,8 +210,11 @@ Copy the example environment file:
 Copy-Item backend\.env.example backend\.env
 ```
 
-Add the MySQL credentials, JWT secret, and initial administrator credentials
-to `backend\.env`. Do not commit the real environment file.
+Add the WorkHive application name, MySQL credentials, and a unique JWT secret
+to `backend\.env`. For development, set `DEV_SEED_PASSWORD` to a unique
+password with at least 12 characters. The development seed uses it for newly
+created sample accounts; it never resets existing account passwords. Do not
+commit `backend\.env`.
 
 Apply migrations:
 
@@ -202,13 +224,22 @@ Set-Location backend
 Set-Location ..
 ```
 
-Seed the first administrator:
+Seed the WorkHive development dataset:
 
 ```powershell
 Set-Location backend
 .\.venv\Scripts\python.exe -m app.seed
 Set-Location ..
 ```
+
+The seed command reports verified account, department, attendance, and leave
+counts. It is safe to rerun and does not erase existing data. For sample
+account emails and password handling, see
+[backend/DEV_CREDENTIALS.example.md](backend/DEV_CREDENTIALS.example.md).
+
+The database reset runbook is [DATABASE_RESET_PREPARATION.md](DATABASE_RESET_PREPARATION.md).
+It documents the backup and approval gate; any future reset requires explicit
+approval of the exact database target and backup location.
 
 Start the backend:
 
@@ -237,8 +268,8 @@ through `proxy.conf.json`.
 
 ## Docker Deployment
 
-Create the Docker environment file and configure the database and administrator
-credentials:
+Create the Docker environment file and configure the WorkHive database and
+administrator credentials:
 
 ```powershell
 Copy-Item .env.docker.example .env
@@ -324,10 +355,10 @@ PUT  /api/attendance/{attendance_id}
 I verified the project with backend tests, frontend tests, and a production
 Angular build.
 
-Current status:
+Latest verification status:
 
-- Backend: 63 tests passing
-- Frontend: 91 tests passing
+- Backend: 67 tests passing
+- Frontend: 93 tests passing
 - Angular production build: successful
 
 Run backend tests:
@@ -379,13 +410,14 @@ The next planned work is:
 - Restrict CORS origins to trusted domains
 - Use HTTPS in production
 - Rotate credentials immediately if they are exposed
+- Keep `DEV_SEED_PASSWORD` and local development credentials out of Git
 
 ## Author
 
 **Ajmal Basha**
 
 - GitHub: [@Ajmal-Basha](https://github.com/Ajmal-Basha)
-- Project: [Employee Management System](https://github.com/Ajmal-Basha/employee-management-system)
+- Project: [WorkHive – Employee Management System](https://github.com/Ajmal-Basha/employee-management-system)
 
 ## License
 

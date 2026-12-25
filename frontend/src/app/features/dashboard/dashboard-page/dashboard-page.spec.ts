@@ -51,6 +51,9 @@ describe('DashboardPage', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelector('app-page-header')).toBeTruthy();
+    expect(element.querySelector('app-page-header h1')?.textContent).toContain(
+      'Welcome to WorkHive, Sample',
+    );
   });
 
   it('should render dashboard summary cards', () => {

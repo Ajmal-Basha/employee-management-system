@@ -22,6 +22,7 @@ htmlcov/
 backend/.env
 backend/.env.*
 !backend/.env.example
+backend/DEV_CREDENTIALS.md
 
 # Editors and operating systems
 .vscode/*

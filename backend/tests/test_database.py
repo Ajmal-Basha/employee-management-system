@@ -27,6 +27,12 @@ def test_database_url_is_built_from_settings() -> None:
     assert database_url.database == "ems_test"
 
 
+def test_default_application_metadata_uses_workhive_brand() -> None:
+    settings = Settings(_env_file=None)
+
+    assert settings.app_name == "WorkHive – Employee Management System"
+
+
 def test_get_db_yields_and_closes_a_session(monkeypatch) -> None:
     fake_session = Mock(spec=Session)
     monkeypatch.setattr(

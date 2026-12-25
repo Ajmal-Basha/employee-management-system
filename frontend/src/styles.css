@@ -1,8 +1,8 @@
 :root {
-  --ems-primary: #4f46e5;
-  --ems-primary-dark: #3730a3;
+  --ems-primary: #1d4ed8;
+  --ems-primary-dark: #312e81;
   --ems-primary-soft: #eef2ff;
-  --ems-accent: #e78328;
+  --ems-accent: #6d28d9;
   --ems-sidebar: #f7f8fb;
   --ems-sidebar-soft: #edf0f5;
   --ems-background: #f3f5f9;
@@ -57,7 +57,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(79, 70, 229, 0.22);
+  outline: 3px solid rgba(29, 78, 216, 0.24);
   outline-offset: 2px;
 }
 
@@ -100,7 +100,7 @@ textarea {
   --bs-btn-hover-border-color: var(--ems-primary-dark);
   --bs-btn-active-bg: var(--ems-primary-dark);
   --bs-btn-active-border-color: var(--ems-primary-dark);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
 }
 
 .btn-outline-primary {
@@ -122,7 +122,7 @@ textarea {
 .form-control:focus,
 .form-select:focus {
   border-color: #a5b4fc;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .form-label {

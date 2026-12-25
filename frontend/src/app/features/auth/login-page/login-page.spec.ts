@@ -27,6 +27,17 @@ describe('LoginPage', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should use the WorkHive logo on the login page', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.login-logo')?.getAttribute('src')).toBe(
+      '/workhive-logo.png',
+    );
+    expect(element.querySelector('.login-brand-panel h2')?.textContent).toContain(
+      'WorkHive',
+    );
+  });
+
   it('should require valid email and password', () => {
     expect(component['loginForm'].invalid).toBe(true);
 
